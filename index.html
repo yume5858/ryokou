@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日本旅行図鑑</title>
+<meta name="theme-color" content="#f58fa5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff7f2;--card:#fff;--ink:#5b4148;--sub:#9a8288;--pink:#f58fa5;--pink2:#ffe3ea;--mint:#7fcfb8;--mint2:#e2f6f0;--yellow:#ffd66b;--line:#f3dfe3;--r:18px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;padding-bottom:96px;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.25}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header.top{background:var(--pink);color:#fff;padding:14px 16px 18px;border-radius:0 0 26px 26px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:20px;font-weight:900;flex:1}
+header.top .back{background:rgba(255,255,255,.25);border:0;color:#fff;border-radius:999px;width:40px;height:40px;font-size:20px}
+main{max-width:720px;margin:0 auto;padding:14px 14px 0}
+
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 3px 0 var(--line)}
+.row{display:flex;gap:10px;align-items:center}
+.wrap{flex-wrap:wrap}
+.grow{flex:1}
+.sub{color:var(--sub);font-size:14px}
+.sec{font-size:17px;font-weight:900;margin:18px 4px 8px;display:flex;align-items:center;gap:6px}
+.sec::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pink)}
+.btn{border:0;border-radius:999px;padding:11px 18px;min-height:44px;font-weight:700;background:var(--pink);color:#fff;box-shadow:0 3px 0 #d9718a}
+.btn.mint{background:var(--mint);box-shadow:0 3px 0 #5fae98}
+.btn.ghost{background:var(--pink2);color:var(--ink);box-shadow:none}
+.btn.danger{background:#fff;color:#d2546f;border:2px solid #f5b8c5;box-shadow:none}
+.btn.small{padding:6px 14px;min-height:36px;font-size:14px}
+.btn.block{width:100%}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+label.f{display:block;font-weight:700;font-size:14px;margin:12px 2px 4px}
+input[type=text],input[type=number],input[type=date],input[type=datetime-local],input[type=url],input[type=search],select,textarea{width:100%;font-size:16px;padding:11px 13px;border:2px solid var(--line);border-radius:14px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px}
+.chip.on{background:var(--pink2);border-color:var(--pink);font-weight:700}
+.stars{display:flex;gap:2px}
+.stars button{border:0;background:none;font-size:28px;line-height:1;padding:4px;color:#e9d6da}
+.stars button.on{color:var(--yellow)}
+.starv{color:#f2b62b;letter-spacing:1px}
+
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.photos .ph{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--pink2)}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos .x{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:16px}
+.badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--mint2);color:#2f7c68;font-weight:700}
+.badge.pink{background:var(--pink2);color:#c4506c}
+.badge.gray{background:#f1ecec;color:#8b7b7e}
+.list .item{display:flex;gap:12px;align-items:center;text-decoration:none;padding:10px;border-radius:16px;background:#fff;margin-bottom:8px;box-shadow:0 3px 0 var(--line)}
+.thumb{width:62px;height:62px;border-radius:14px;flex:none;object-fit:cover;background:var(--pink2);display:grid;place-items:center;font-size:28px}
+.empty{text-align:center;color:var(--sub);padding:26px 10px}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(60,30,40,.45);display:grid;place-items:center;z-index:60;padding:20px}
+.modal .box{background:#fff;border-radius:22px;padding:20px;max-width:380px;width:100%}
+.modal p{white-space:pre-wrap;margin:0 0 16px}
+.note{background:#fff8dc;border-radius:14px;padding:10px 12px;font-size:14px}
+details summary{font-weight:700;cursor:pointer;padding:8px 2px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.kv dt{color:var(--sub)}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<style>
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:40}
+nav.bottom a{text-decoration:none;text-align:center;font-size:11px;color:var(--sub);padding:4px 0;display:block}
+nav.bottom a b{display:block;font-size:22px;line-height:1.2}
+nav.bottom a.on{color:#d2546f;font-weight:700}
+nav.bottom a.fab{background:var(--pink);color:#fff;border-radius:22px;margin:-22px 4px 0;padding:10px 0 8px;box-shadow:0 4px 0 #d9718a;font-weight:700}
+.hero{background:linear-gradient(180deg,#ffd9e2 0%,#fff0e6 100%);border-radius:26px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:center;gap:10px}
+.hero h2{font-size:26px;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.stats div{background:rgba(255,255,255,.75);border-radius:14px;padding:6px 2px;text-align:center;font-size:10px;color:var(--sub);white-space:nowrap;overflow:hidden}
+.stats b{display:block;font-size:20px;color:var(--ink)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.menu a{text-decoration:none;background:#fff;border-radius:18px;padding:14px;box-shadow:0 3px 0 var(--line);font-weight:700}
+.menu a span{display:block;font-size:28px}
+.cover{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--pink2);margin-bottom:12px}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.sugg button{display:block;width:100%;text-align:left;border:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 12px;min-height:44px}
+.sugg{border:2px solid var(--line);border-top:0;border-radius:0 0 14px 14px;overflow:hidden;margin-top:-6px}
+.selplace{display:flex;align-items:center;gap:8px;background:var(--mint2);border-radius:14px;padding:10px 12px}
+</style>
+
+<div id="app">
+  <header class="top"><h1>🗾 日本旅行図鑑</h1></header>
+  <main id="main"><p class="empty">よみこみ中…</p></main>
+</div>
+
+<nav class="bottom" id="nav">
+  <a href="#home" data-k="home"><b>🏠</b>ホーム</a>
+  <a href="#trips" data-k="trips"><b>🧳</b>旅行</a>
+  <a href="#quick" class="fab" data-k="quick"><b>📸</b>サクッと</a>
+  <a href="#places" data-k="places"><b>📍</b>場所</a>
+  <a href="#backup" data-k="backup"><b>💾</b>保存</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ========== 基本データ ========== */
+const DB_NAME = 'nihon-ryokou-zukan';
+const DB_VER = 1;
+const PREFS = ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
+const CATS = [
+  ['onsenyado','♨️','温泉宿'],['hotel','🏨','ホテル'],['food','🍜','飲食店'],['cafe','☕','カフェ'],
+  ['michinoeki','🚗','道の駅'],['omiyage','🎁','お土産屋'],['market','🐟','市場'],['sight','🏞️','観光地'],
+  ['jinja','⛩️','神社・寺'],['higaeri','🛁','日帰り温泉'],['view','🌄','展望台'],['other','📌','その他']
+];
+const CAT = Object.fromEntries(CATS.map(c => [c[0], {e:c[1], n:c[2]}]));
+const AGAIN = [['yes','また行きたい！'],['maybe','機会があれば'],['no','もういいかな']];
+const AGAIN_N = Object.fromEntries(AGAIN);
+
+/* ========== IndexedDB ========== */
+let db;
+function openDB(){
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB_NAME, DB_VER);
+    r.onupgradeneeded = () => {
+      const d = r.result;
+      if (!d.objectStoreNames.contains('trips')) d.createObjectStore('trips', {keyPath:'id'});
+      if (!d.objectStoreNames.contains('places')) d.createObjectStore('places', {keyPath:'id'});
+      if (!d.objectStoreNames.contains('visits')) {
+        const s = d.createObjectStore('visits', {keyPath:'id'});
+        s.createIndex('placeId', 'placeId'); s.createIndex('tripId', 'tripId');
+      }
+      if (!d.objectStoreNames.contains('photos')) {
+        const s = d.createObjectStore('photos', {keyPath:'id'});
+        s.createIndex('owner', 'owner');
+      }
+      if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', {keyPath:'key'});
+    };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+function req(r){ return new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+function store(name, mode='readonly'){ return db.transaction(name, mode).objectStore(name); }
+const get = (s, id) => req(store(s).get(id));
+const all = s => req(store(s).getAll());
+const byIdx = (s, idx, v) => req(store(s).index(idx).getAll(v));
+const put = (s, o) => req(store(s, 'readwrite').put(o));
+const del = (s, id) => req(store(s, 'readwrite').delete(id));
+const getMeta = async k => (await get('meta', k))?.value;
+const setMeta = (k, v) => put('meta', {key:k, value:v});
+
+/* ========== 小道具 ========== */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const pad = n => String(n).padStart(2, '0');
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const nowLocal = () => { const d = new Date(); return `${todayStr()}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const fmtDate = s => { if (!s) return ''; const [y,m,d] = s.slice(0,10).split('-'); return `${y}/${+m}/${+d}`; };
+const fmtDT = s => s ? fmtDate(s) + (s.length > 10 ? ' ' + s.slice(11,16) : '') : '';
+const yen = n => (n === '' || n == null || isNaN(n)) ? '' : '¥' + Number(n).toLocaleString('ja-JP');
+const stars = n => n ? '<span class="starv">' + '★'.repeat(n) + '☆'.repeat(5-n) + '</span>' : '';
+const daysBetween = (a, b) => Math.round((new Date(b + 'T00:00') - new Date(a + 'T00:00')) / 864e5);
+function tripLen(t){
+  if (!t.startDate) return '';
+  if (!t.endDate || t.endDate === t.startDate) return '日帰り';
+  const n = daysBetween(t.startDate, t.endDate);
+  return n > 0 ? `${n}泊${n+1}日` : '';
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
+function ask(msg, ok='OK', danger=false){
+  return new Promise(res => {
+    const m = document.createElement('div');
+    m.className = 'modal';
+    m.innerHTML = `<div class="box"><p>${esc(msg)}</p><div class="row"><button class="btn ghost grow" data-v="0">やめる</button><button class="btn grow ${danger?'danger':''}" data-v="1">${esc(ok)}</button></div></div>`;
+    m.addEventListener('click', e => { const v = e.target.dataset?.v; if (v != null){ m.remove(); res(v === '1'); } });
+    document.body.append(m);
+  });
+}
+function distM(a, b){
+  const R = 6371000, r = Math.PI/180;
+  const dLat = (b.lat-a.lat)*r, dLng = (b.lng-a.lng)*r;
+  const x = Math.sin(dLat/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+
+/* ========== 写真 ========== */
+let urls = [];
+function blobURL(b){ const u = URL.createObjectURL(b); urls.push(u); return u; }
+async function loadBitmap(file){
+  try { return await createImageBitmap(file, {imageOrientation:'from-image'}); }
+  catch {
+    return await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+  }
+}
+async function shrink(img, max, q){
+  const w = img.width, h = img.height, s = Math.min(1, max / Math.max(w, h));
+  const c = document.createElement('canvas');
+  c.width = Math.round(w*s); c.height = Math.round(h*s);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+}
+async function processPhoto(file){
+  const img = await loadBitmap(file);
+  const blob = await shrink(img, 1920, 0.85);
+  const thumb = await shrink(img, 400, 0.8);
+  img.close?.();
+  return {blob, thumb};
+}
+async function photosOf(owner){
+  const list = await byIdx('photos', 'owner', owner);
+  return list.sort((a,b) => (a.order ?? 0) - (b.order ?? 0) || a.createdAt.localeCompare(b.createdAt));
+}
+async function firstThumb(owner){ const p = await photosOf(owner); return p[0] ? blobURL(p[0].thumb || p[0].blob) : null; }
+async function savePhotos(owner, pending){
+  const exist = (await photosOf(owner)).length;
+  for (let i = 0; i < pending.length; i++){
+    const p = pending[i];
+    await put('photos', {id: uid(), owner, blob: p.blob, thumb: p.thumb, order: exist + i, createdAt: new Date().toISOString()});
+  }
+}
+async function deletePhotos(owner){ for (const p of await photosOf(owner)) await del('photos', p.id); }
+
+/* ========== 楽天トラベル 宿検索 ========== */
+const RK_URL = 'https://openapi.rakuten.co.jp/engine/api/Travel/KeywordHotelSearch/20260731';
+function jsonp(url){
+  return new Promise((res, rej) => {
+    const cb = 'rk_' + uid(), s = document.createElement('script');
+    const clean = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { clean(); rej(new Error('時間切れ')); }, 15000);
+    window[cb] = d => { clean(); res(d); };
+    s.onerror = () => { clean(); rej(new Error('つながらなかった')); };
+    s.src = url + '&callback=' + cb;
+    document.head.append(s);
+  });
+}
+function pickKeys(o, out = {}){
+  if (Array.isArray(o)) o.forEach(x => pickKeys(x, out));
+  else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) {
+    if (/^hotel(Basic|Detail|Facilities|Rating|Policy|Other)Info$/.test(k)) out[k] = Array.isArray(v) ? Object.assign({}, ...v) : v;
+    else pickKeys(v, out);
+  }
+  return out;
+}
+function bathText(fac){
+  const vals = [];
+  (function walk(o, hit){
+    if (Array.isArray(o)) o.forEach(x => walk(x, hit));
+    else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) walk(v, hit || /bath|onsen/i.test(k));
+    else if (hit && o != null && String(o).trim()) vals.push(String(o).trim());
+  })(fac, false);
+  return [...new Set(vals)].join('、');
+}
+function normHotel(entry){
+  const f = pickKeys(entry), b = f.hotelBasicInfo || {}, d = f.hotelDetailInfo || {};
+  const address = (b.address1 || '') + (b.address2 || '');
+  return {hotelNo: b.hotelNo, name: b.hotelName || '', special: b.hotelSpecial || '', postal: b.postalCode || '', address,
+    pref: PREFS.find(p => address.startsWith(p)) || '', tel: b.telephoneNo || '', access: b.access || '',
+    parking: b.parkingInformation || '', station: b.nearestStation || '', lat: b.latitude != null ? +b.latitude : '', lng: b.longitude != null ? +b.longitude : '',
+    minCharge: b.hotelMinCharge || '', review: b.reviewAverage || '', thumb: b.hotelThumbnailUrl || '', url: b.hotelInformationUrl || '',
+    checkin: d.checkinTime || '', checkout: d.checkoutTime || '', bath: bathText(f.hotelFacilitiesInfo || {})};
+}
+async function searchHotels(keyword){
+  const k = await getMeta('rakuten');
+  const q = new URLSearchParams({applicationId: k.appId, accessKey: k.accessKey, format: 'json', formatVersion: '2',
+    keyword, hits: '10', datumType: '1', responseType: 'large', searchField: '1'});
+  const data = await jsonp(RK_URL + '?' + q.toString());
+  if (data?.error) {
+    if (data.error === 'not_found') return [];
+    throw new Error(data.error_description || data.error);
+  }
+  return (data?.hotels || []).map(normHotel).filter(h => h.name);
+}
+const guessCat = h => /旅館|温泉|湯|荘|亭/.test(h.name + h.bath) ? 'onsenyado' : 'hotel';
+function hotelInfo(h){
+  return {source: '楽天トラベル', fetchedAt: todayStr(), hotelNo: h.hotelNo, special: h.special, access: h.access, parking: h.parking,
+    station: h.station, checkin: h.checkin, checkout: h.checkout, bath: h.bath, rakutenUrl: h.url, postal: h.postal};
+}
+/* 宿を探すポップアップ。選んだ宿（normHotel）か null を返す */
+async function pickHotel(keyword){
+  const k = await getMeta('rakuten');
+  if (!k?.appId || !k?.accessKey) {
+    if (await ask('楽天トラベル検索の設定がまだだよ。\n「💾保存」画面の下で、アプリIDとアクセスキーを入れてね。', '設定を開く')) go('#backup');
+    return null;
+  }
+  return new Promise(resolve => {
+    const m = document.createElement('div');
+    m.className = 'modal';
+    m.innerHTML = `<div class="box" style="max-height:86vh;overflow:auto">
+      <div class="row" style="margin-bottom:10px"><b class="grow">🏨 楽天トラベルで宿を探す</b><button class="btn ghost small" data-close>とじる</button></div>
+      <form class="row" data-f><input type="search" value="${esc(keyword)}" placeholder="宿の名前" class="grow"><button class="btn small">検索</button></form>
+      <div data-out class="list" style="margin-top:10px"></div>
+      <p class="sub" style="margin:8px 0 0">情報提供：楽天ウェブサービス</p></div>`;
+    document.body.append(m);
+    let hits = [];
+    const out = m.querySelector('[data-out]'), inp = m.querySelector('input');
+    const done = v => { m.remove(); resolve(v); };
+    async function run(){
+      const q = inp.value.trim();
+      if (q.length < 2) { out.innerHTML = '<div class="empty">2文字以上入れてね</div>'; return; }
+      out.innerHTML = '<div class="empty">さがしてるよ…</div>';
+      try {
+        hits = await searchHotels(q);
+        out.innerHTML = hits.length ? hits.map((h, i) => `<button type="button" class="item" data-i="${i}" style="width:100%;text-align:left;border:0">
+          ${h.thumb ? `<img class="thumb" src="${esc(h.thumb)}" alt="">` : '<div class="thumb">🏨</div>'}
+          <div class="grow"><b>${esc(h.name)}</b><div class="sub">${esc(h.address)}</div>
+          <div class="sub">${h.review ? '★' + esc(h.review) : ''} ${h.minCharge ? '最安 ' + yen(h.minCharge) + '〜' : ''}</div></div></button>`).join('')
+          : '<div class="empty">見つからなかったよ。名前を短くしてみてね（例：「〇〇旅館」→「〇〇」）</div>';
+      } catch (err) {
+        out.innerHTML = `<div class="note">検索できなかったよ（${esc(err.message)}）。<br>・ネットにつながってる？<br>・アプリIDとアクセスキーは合ってる？<br>・楽天に登録したWebサイトURLが、このアプリのURL（${esc(location.origin)}）と同じ？</div>`;
+      }
+    }
+    m.querySelector('[data-f]').onsubmit = e => { e.preventDefault(); run(); };
+    m.addEventListener('click', e => {
+      if (e.target.closest('[data-close]')) return done(null);
+      const b = e.target.closest('[data-i]'); if (b) done(hits[+b.dataset.i]);
+    });
+    run();
+  });
+}
+function hotelSummary(h, removable){
+  return `<div class="selplace" style="background:#fff8dc;margin-top:8px"><span style="font-size:24px">🏨</span>
+    <div class="grow"><b>楽天トラベルの情報を入れるよ</b><div class="sub">${esc(h.address)}${h.tel ? '・' + esc(h.tel) : ''}</div></div>
+    ${removable ? '<button type="button" class="btn ghost small" id="rkClr">やめる</button>' : ''}</div>`;
+}
+
+/* 写真ピッカー（フォーム内で使う部品） */
+function photoPicker(holder, existing){
+  // existing: [{id, url}] 既存写真 / 追加分は pending に貯める
+  const st = {pending: [], removed: new Set(), busy: 0};
+  function draw(){
+    const ex = existing.filter(p => !st.removed.has(p.id));
+    holder.innerHTML = `
+      <div class="row wrap" style="margin-bottom:8px">
+        <label class="btn mint small">📷 撮影<input type="file" accept="image/*" capture="environment" hidden data-in></label>
+        <label class="btn ghost small">🖼️ アルバムから<input type="file" accept="image/*" multiple hidden data-in></label>
+        ${st.busy ? `<span class="sub">写真を準備中…あと${st.busy}枚</span>` : ''}
+      </div>
+      <div class="photos">
+        ${ex.map(p => `<div class="ph"><img src="${p.url}" alt=""><button type="button" class="x" data-rmold="${esc(p.id)}">×</button></div>`).join('')}
+        ${st.pending.map((p, i) => `<div class="ph"><img src="${p.url}" alt=""><button type="button" class="x" data-rmnew="${i}">×</button></div>`).join('')}
+      </div>`;
+  }
+  holder.addEventListener('change', async e => {
+    if (!e.target.matches('[data-in]')) return;
+    const files = [...e.target.files]; e.target.value = '';
+    st.busy += files.length; draw();
+    for (const f of files){
+      try { const p = await processPhoto(f); p.url = blobURL(p.thumb); st.pending.push(p); }
+      catch { toast('読み込めない写真がありました'); }
+      st.busy--; draw();
+    }
+  });
+  holder.addEventListener('click', e => {
+    const o = e.target.dataset.rmold, n = e.target.dataset.rmnew;
+    if (o) { st.removed.add(o); draw(); }
+    if (n != null) { st.pending.splice(+n, 1); draw(); }
+  });
+  draw();
+  return st;
+}
+async function existingFor(owner){ return (await photosOf(owner)).map(p => ({id: p.id, url: blobURL(p.thumb || p.blob)})); }
+async function applyPhotoChanges(owner, st){
+  for (const id of st.removed) await del('photos', id);
+  await savePhotos(owner, st.pending);
+}
+
+/* ========== 部品 ========== */
+const prefOptions = v => `<option value="">（えらぶ）</option>` + PREFS.map(p => `<option ${p===v?'selected':''}>${p}</option>`).join('');
+function chipsHTML(name, list, val){
+  return `<div class="chips" data-chips="${name}">${list.map(([k, label]) => `<button type="button" class="chip ${k===val?'on':''}" data-v="${k}">${esc(label)}</button>`).join('')}</div>`;
+}
+function starsHTML(name, val){
+  return `<div class="stars" data-stars="${name}" data-val="${val||0}">${[1,2,3,4,5].map(i => `<button type="button" class="${i<=(val||0)?'on':''}" data-v="${i}" aria-label="${i}">★</button>`).join('')}</div>`;
+}
+function bindPickers(root){
+  root.querySelectorAll('[data-chips]').forEach(g => g.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const was = b.classList.contains('on');
+    g.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    if (!was) b.classList.add('on');
+    g.dispatchEvent(new Event('pick'));
+  }));
+  root.querySelectorAll('[data-stars]').forEach(g => g.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    let v = +b.dataset.v; if (v === +g.dataset.val) v = 0;
+    g.dataset.val = v;
+    g.querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.v <= v));
+  }));
+}
+const chipVal = (root, n) => root.querySelector(`[data-chips="${n}"] .chip.on`)?.dataset.v || '';
+const starVal = (root, n) => +root.querySelector(`[data-stars="${n}"]`).dataset.val || 0;
+const numOrEmpty = v => v === '' ? '' : Number(v);
+
+function setHeader(title, back){
+  $('header.top').innerHTML = (back ? `<button class="back" aria-label="もどる" id="backBtn">←</button>` : '') + `<h1>${esc(title)}</h1>`;
+  if (back) $('#backBtn').onclick = () => history.length > 1 ? history.back() : go('#home');
+}
+function go(h){ if (location.hash === h) render(); else location.hash = h; }
+
+async function currentTrip(){
+  const trips = await all('trips'), t = todayStr();
+  const on = trips.find(x => x.startDate && x.startDate <= t && (x.endDate || x.startDate) >= t);
+  return on || null;
+}
+async function maybePersist(){
+  try { if (navigator.storage?.persist && !(await navigator.storage.persisted())) await navigator.storage.persist(); } catch {}
+}
+
+/* ========== 画面：ホーム ========== */
+async function viewHome(){
+  setHeader('🗾 日本旅行図鑑');
+  const [trips, places, visits, photos] = await Promise.all([all('trips'), all('places'), all('visits'), req(store('photos').count())]);
+  const prefs = new Set([...trips.map(t => t.pref), ...places.map(p => p.pref)].filter(Boolean));
+  const cur = await currentTrip();
+  const lastBk = await getMeta('lastBackup');
+  const needBk = (trips.length || visits.length) && (!lastBk || daysBetween(lastBk.slice(0,10), todayStr()) >= 14);
+  const recent = visits.sort((a,b) => (b.visitedAt||'').localeCompare(a.visitedAt||'')).slice(0, 5);
+  const pmap = Object.fromEntries(places.map(p => [p.id, p]));
+  const thumbs = await Promise.all(recent.map(v => firstThumb('visit:' + v.id)));
+  return `
+  <section class="hero">
+    <div>
+      <h2>わたしの<br>旅の図鑑</h2>
+      <div class="stats">
+        <div><b>${trips.length}</b>旅行</div>
+        <div><b>${prefs.size}</b>都道府県</div>
+        <div><b>${places.length}</b>場所</div>
+        <div><b>${photos}</b>写真</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 120 110" aria-hidden="true">
+      <circle cx="88" cy="26" r="16" fill="#ff7b8f"/>
+      <path d="M8 100 L52 34 Q60 26 68 34 L112 100 Z" fill="#8fb8e8"/>
+      <path d="M40 52 L52 34 Q60 26 68 34 L80 52 L72 48 L66 54 L60 47 L54 54 L48 48 Z" fill="#fff"/>
+      <ellipse cx="26" cy="30" rx="16" ry="7" fill="#fff"/><ellipse cx="36" cy="26" rx="10" ry="7" fill="#fff"/>
+      <path d="M0 100 Q30 92 60 100 T120 100 V110 H0Z" fill="#9adcc6"/>
+    </svg>
+  </section>
+  ${needBk ? `<a href="#backup" class="note" style="display:block;text-decoration:none;margin-bottom:12px">💾 ${lastBk ? '前回のバックアップから2週間たったよ' : 'まだバックアップしてないよ'}。写真を守るために書き出しておこう →</a>` : ''}
+  ${cur ? `<a class="card" href="#trip-${esc(cur.id)}" style="display:block;text-decoration:none;background:var(--mint2)">
+      <div class="sub">いま旅行中 ✈️</div><h3>${esc(cur.title)}</h3>
+      <div class="sub">${fmtDate(cur.startDate)}〜${fmtDate(cur.endDate)}・サクッと登録はこの旅行に入るよ</div></a>` : ''}
+  <div class="menu">
+    <a href="#trip-edit-new"><span>✏️</span>旅行を記録する</a>
+    <a href="#trips"><span>🧳</span>旅行の履歴</a>
+    <a href="#places"><span>📍</span>場所・お店</a>
+    <a href="#quick"><span>📸</span>サクッと登録</a>
+  </div>
+  <div class="sec">最近の立ち寄り</div>
+  <div class="list">
+  ${recent.length ? recent.map((v, i) => {
+    const p = pmap[v.placeId] || {};
+    return `<a class="item" href="#place-${esc(v.placeId)}">
+      ${thumbs[i] ? `<img class="thumb" src="${thumbs[i]}" alt="">` : `<div class="thumb">${CAT[p.category]?.e || '📌'}</div>`}
+      <div class="grow"><b>${esc(p.name || '（名前なし）')}</b>${v.draft ? ' <span class="badge gray">あとで整理</span>' : ''}
+      <div class="sub">${fmtDT(v.visitedAt)} ${stars(v.rating)}</div></div></a>`;
+  }).join('') : `<div class="empty">まだ記録がないよ。<br>旅先で「📸サクッと」から登録してみよう！</div>`}
+  </div>`;
+}
+
+/* ========== 画面：旅行一覧 ========== */
+async function viewTrips(){
+  setHeader('🧳 旅行の履歴');
+  const trips = (await all('trips')).sort((a,b) => (b.startDate||'').localeCompare(a.startDate||''));
+  const thumbs = await Promise.all(trips.map(t => firstThumb('trip:' + t.id)));
+  const byYear = {};
+  trips.forEach((t, i) => { const y = (t.startDate || '日付なし').slice(0, 4); (byYear[y] ||= []).push([t, thumbs[i]]); });
+  return `<a href="#trip-edit-new" class="btn block" style="display:block;text-align:center;text-decoration:none;margin-bottom:6px">＋ 旅行を記録する</a>
+  ${trips.length ? Object.entries(byYear).map(([y, list]) => `
+    <div class="sec">${esc(y)}${y.length===4?'年':''}（${list.length}回）</div>
+    <div class="list">${list.map(([t, th]) => `
+      <a class="item" href="#trip-${esc(t.id)}">
+        ${th ? `<img class="thumb" src="${th}" alt="">` : `<div class="thumb">🧳</div>`}
+        <div class="grow"><b>${esc(t.title || '（無題の旅行）')}</b>
+        <div class="sub">${fmtDate(t.startDate)} ${tripLen(t)} ${esc(t.pref||'')}</div>
+        <div>${stars(t.favorite)} ${t.again ? `<span class="badge ${t.again==='yes'?'pink':'gray'}">${AGAIN_N[t.again]}</span>` : ''}</div></div>
+      </a>`).join('')}</div>`).join('')
+  : `<div class="empty">まだ旅行がないよ</div>`}`;
+}
+
+/* ========== 画面：旅行詳細 ========== */
+async function viewTrip(id){
+  const t = await get('trips', id);
+  if (!t) { setHeader('旅行', true); return `<div class="empty">見つからなかったよ</div>`; }
+  setHeader(t.title || '旅行', true);
+  const photos = await photosOf('trip:' + id);
+  const visits = (await byIdx('visits', 'tripId', id)).sort((a,b) => (a.visitedAt||'').localeCompare(b.visitedAt||''));
+  const places = Object.fromEntries((await all('places')).map(p => [p.id, p]));
+  const vthumbs = await Promise.all(visits.map(v => firstThumb('visit:' + v.id)));
+  const visitCost = visits.reduce((s, v) => s + (Number(v.price) || 0), 0);
+  const byDay = {};
+  visits.forEach((v, i) => { (byDay[(v.visitedAt || '').slice(0,10) || '日付なし'] ||= []).push([v, vthumbs[i]]); });
+  return `
+  ${photos[0] ? `<div class="cover"><img src="${blobURL(photos[0].blob)}" alt=""></div>` : ''}
+  <div class="card">
+    <div class="sub">${fmtDate(t.startDate)}${t.endDate && t.endDate!==t.startDate ? '〜' + fmtDate(t.endDate) : ''}　${tripLen(t)}</div>
+    <h2 style="font-size:22px;margin:4px 0">${esc(t.title || '（無題の旅行）')}</h2>
+    <div class="row wrap">${stars(t.favorite)} ${t.again ? `<span class="badge ${t.again==='yes'?'pink':'gray'}">${AGAIN_N[t.again]}</span>` : ''}</div>
+    <dl class="kv" style="margin-top:10px">
+      ${t.pref || t.city ? `<dt>行き先</dt><dd>${esc(t.pref||'')} ${esc(t.city||'')}</dd>` : ''}
+      ${t.people ? `<dt>人数</dt><dd>${esc(t.people)}人</dd>` : ''}
+      ${t.totalCost !== '' && t.totalCost != null ? `<dt>総費用</dt><dd>${yen(t.totalCost)}${t.people ? `（1人 ${yen(Math.round(t.totalCost / t.people))}）` : ''}</dd>` : ''}
+      ${visitCost ? `<dt>立ち寄り合計</dt><dd>${yen(visitCost)}</dd>` : ''}
+    </dl>
+    ${t.impression ? `<div class="sec" style="margin-top:12px">感想</div><div class="pre">${esc(t.impression)}</div>` : ''}
+    ${t.memories ? `<div class="sec">出来事・思い出</div><div class="pre">${esc(t.memories)}</div>` : ''}
+  </div>
+  ${photos.length > 1 ? `<div class="sec">写真（${photos.length}枚）</div><div class="photos">${photos.map(p => `<a class="ph" href="${blobURL(p.blob)}" target="_blank"><img src="${blobURL(p.thumb||p.blob)}" alt=""></a>`).join('')}</div>` : ''}
+  <div class="sec">立ち寄った場所（${visits.length}）</div>
+  ${Object.entries(byDay).map(([d, list]) => `
+    <div class="sub" style="margin:6px 4px">${d === '日付なし' ? d : fmtDate(d)}</div>
+    <div class="list">${list.map(([v, th]) => { const p = places[v.placeId] || {}; return `
+      <a class="item" href="#visit-edit-${esc(v.id)}">
+        ${th ? `<img class="thumb" src="${th}" alt="">` : `<div class="thumb">${CAT[p.category]?.e || '📌'}</div>`}
+        <div class="grow"><b>${esc(p.name || '（名前なし）')}</b>${v.draft ? ' <span class="badge gray">あとで整理</span>' : ''}
+        <div class="sub">${(v.visitedAt||'').slice(11,16)} ${stars(v.rating)} ${v.price!==''&&v.price!=null ? yen(v.price) : ''}</div>
+        ${v.items ? `<div class="sub">${esc(v.items)}</div>` : ''}</div></a>`; }).join('')}</div>`).join('') || `<div class="empty">まだないよ</div>`}
+  <a href="#quick-${esc(id)}" class="btn mint block" style="display:block;text-align:center;text-decoration:none;margin-top:6px">📸 この旅行にサクッと登録</a>
+  <div class="row" style="margin-top:14px">
+    <a href="#trip-edit-${esc(id)}" class="btn ghost grow" style="text-align:center;text-decoration:none">✏️ 編集</a>
+    <button class="btn danger grow" id="delTrip">削除</button>
+  </div>`;
+}
+async function afterTrip(id){
+  const b = $('#delTrip'); if (!b) return;
+  b.onclick = async () => {
+    if (!await ask('この旅行を削除する？\n旅行の写真も消えるよ。\n立ち寄った場所の記録は「旅行なし」として残すよ。', '削除する', true)) return;
+    for (const v of await byIdx('visits', 'tripId', id)) { v.tripId = ''; await put('visits', v); }
+    await deletePhotos('trip:' + id);
+    await del('trips', id);
+    toast('削除したよ'); go('#trips');
+  };
+}
+
+/* ========== 画面：旅行の編集 ========== */
+async function viewTripEdit(id){
+  const isNew = id === 'new';
+  const t = isNew ? {startDate: todayStr(), endDate: todayStr()} : await get('trips', id);
+  setHeader(isNew ? '✏️ 旅行を記録' : '✏️ 旅行を編集', true);
+  return `<form id="tf" class="card">
+    <label class="f">旅行タイトル</label><input type="text" name="title" value="${esc(t.title)}" placeholder="例：箱根で温泉のんびり旅">
+    <div class="row"><div class="grow"><label class="f">出発日</label><input type="date" name="startDate" value="${esc(t.startDate)}"></div>
+    <div class="grow"><label class="f">帰宅日</label><input type="date" name="endDate" value="${esc(t.endDate)}"></div></div>
+    <div class="row"><div class="grow"><label class="f">都道府県</label><select name="pref">${prefOptions(t.pref)}</select></div>
+    <div class="grow"><label class="f">市町村</label><input type="text" name="city" value="${esc(t.city)}"></div></div>
+    <div class="row"><div class="grow"><label class="f">人数</label><input type="number" inputmode="numeric" min="1" name="people" value="${esc(t.people)}"></div>
+    <div class="grow"><label class="f">総費用（円）</label><input type="number" inputmode="numeric" min="0" name="totalCost" value="${esc(t.totalCost)}"></div></div>
+    <label class="f">お気に入り度</label>${starsHTML('favorite', t.favorite)}
+    <label class="f">また行きたい？</label>${chipsHTML('again', AGAIN, t.again)}
+    <label class="f">写真</label><div id="pp"></div>
+    <label class="f">旅行全体の感想</label><textarea name="impression">${esc(t.impression)}</textarea>
+    <label class="f">出来事・思い出</label><textarea name="memories">${esc(t.memories)}</textarea>
+    <button class="btn block" style="margin-top:16px">保存する</button>
+  </form>`;
+}
+async function afterTripEdit(id){
+  const isNew = id === 'new';
+  const f = $('#tf'); bindPickers(f);
+  const owner = () => 'trip:' + tid;
+  let tid = isNew ? uid() : id;
+  const pp = photoPicker($('#pp'), isNew ? [] : await existingFor(owner()));
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (pp.busy) return toast('写真の準備が終わるまで待ってね');
+    const fd = Object.fromEntries(new FormData(f));
+    const old = isNew ? {createdAt: new Date().toISOString()} : await get('trips', id);
+    const t = {...old, id: tid, title: fd.title.trim(), startDate: fd.startDate, endDate: fd.endDate || fd.startDate,
+      pref: fd.pref, city: fd.city.trim(), people: numOrEmpty(fd.people), totalCost: numOrEmpty(fd.totalCost),
+      favorite: starVal(f, 'favorite'), again: chipVal(f, 'again'), impression: fd.impression, memories: fd.memories,
+      updatedAt: new Date().toISOString()};
+    await put('trips', t);
+    await applyPhotoChanges(owner(), pp);
+    maybePersist();
+    toast('保存したよ 🎉');
+    location.replace('#trip-' + tid);
+  };
+}
+
+/* ========== 画面：場所一覧 ========== */
+let placeFilter = {q: '', cat: ''};
+async function viewPlaces(){
+  setHeader('📍 場所・お店');
+  return `<input type="search" id="pq" placeholder="名前・都道府県・メモで検索" value="${esc(placeFilter.q)}">
+  <div style="margin:10px 0">${chipsHTML('pcat', CATS.map(c => [c[0], c[1] + ' ' + c[2]]), placeFilter.cat)}</div>
+  <div class="list" id="plist"></div>`;
+}
+async function afterPlaces(){
+  const places = await all('places'), visits = await all('visits');
+  const vby = {};
+  visits.forEach(v => (vby[v.placeId] ||= []).push(v));
+  const last = p => (vby[p.id] || []).map(v => v.visitedAt || '').sort().pop() || '';
+  const thumbs = {};
+  bindPickers(document);
+  async function draw(){
+    const q = placeFilter.q.trim().toLowerCase();
+    const list = places.filter(p => (!placeFilter.cat || p.category === placeFilter.cat) &&
+      (!q || [p.name, p.pref, p.address, p.memo].join(' ').toLowerCase().includes(q)))
+      .sort((a,b) => last(b).localeCompare(last(a)));
+    for (const p of list) if (!(p.id in thumbs)) {
+      const vs = vby[p.id] || [];
+      thumbs[p.id] = null;
+      for (const v of vs) { const u = await firstThumb('visit:' + v.id); if (u) { thumbs[p.id] = u; break; } }
+    }
+    $('#plist').innerHTML = list.length ? list.map(p => { const vs = vby[p.id] || []; const again = vs.map(v=>v.again).filter(Boolean).pop(); return `
+      <a class="item" href="#place-${esc(p.id)}">
+        ${thumbs[p.id] ? `<img class="thumb" src="${thumbs[p.id]}" alt="">` : `<div class="thumb">${CAT[p.category]?.e || '📌'}</div>`}
+        <div class="grow"><b>${esc(p.name)}</b>
+        <div class="sub">${CAT[p.category]?.n || ''} ${esc(p.pref || '')}</div>
+        <div class="sub">訪問 ${vs.length}回${last(p) ? '・最後 ' + fmtDate(last(p)) : ''} ${again==='yes' ? '<span class="badge pink">また行きたい</span>' : ''}</div></div></a>`; }).join('')
+      : `<div class="empty">${places.length ? '見つからなかったよ' : 'まだ場所がないよ。<br>サクッと登録すると自動でここに増えるよ'}</div>`;
+  }
+  $('#pq').oninput = e => { placeFilter.q = e.target.value; draw(); };
+  document.querySelector('[data-chips="pcat"]').addEventListener('pick', () => { placeFilter.cat = chipVal(document, 'pcat'); draw(); });
+  draw();
+}
+
+/* ========== 画面：場所詳細 ========== */
+async function viewPlace(id){
+  const p = await get('places', id);
+  if (!p) { setHeader('場所', true); return `<div class="empty">見つからなかったよ</div>`; }
+  setHeader(`${CAT[p.category]?.e || '📌'} ${p.name}`, true);
+  const visits = (await byIdx('visits', 'placeId', id)).sort((a,b) => (b.visitedAt||'').localeCompare(a.visitedAt||''));
+  const trips = Object.fromEntries((await all('trips')).map(t => [t.id, t]));
+  const vphotos = await Promise.all(visits.map(v => photosOf('visit:' + v.id)));
+  const rated = visits.filter(v => v.rating);
+  const avg = rated.length ? (rated.reduce((s,v) => s + v.rating, 0) / rated.length).toFixed(1) : '';
+  const map = p.lat != null && p.lat !== '' ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` :
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([p.name, p.pref, p.address].filter(Boolean).join(' '))}`;
+  return `
+  <div class="card">
+    <div class="row wrap"><span class="badge">${CAT[p.category]?.n || 'その他'}</span><span class="sub">${esc(p.pref || '')}${p.address && !p.info ? ' ' + esc(p.address.startsWith(p.pref || '\u0000') ? p.address.slice(p.pref.length) : p.address) : ''}</span></div>
+    <h2 style="font-size:22px;margin:6px 0">${esc(p.name)}</h2>
+    <div class="sub">訪問 ${visits.length}回 ${avg ? `・満足度の平均 ★${avg}` : ''}</div>
+    <div class="row wrap" style="margin-top:10px">
+      <a class="btn ghost small" href="${esc(map)}" target="_blank" rel="noopener">🗺️ 地図で見る</a>
+      ${p.url ? `<a class="btn ghost small" href="${esc(p.url)}" target="_blank" rel="noopener">🔗 サイト</a>` : ''}
+    </div>
+  </div>
+  ${p.tel && !p.info ? `<div class="card"><dl class="kv"><dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd></dl></div>` : ''}
+  ${p.info ? `<div class="card">
+    <div class="sec" style="margin-top:0">🏨 宿の基本情報</div>
+    <dl class="kv">
+      ${p.address ? `<dt>住所</dt><dd>${p.info.postal ? '〒' + esc(p.info.postal) + ' ' : ''}${esc(p.address)}</dd>` : ''}
+      ${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}
+      ${p.info.checkin || p.info.checkout ? `<dt>IN / OUT</dt><dd>${esc(p.info.checkin || '?')} / ${esc(p.info.checkout || '?')}</dd>` : ''}
+      ${p.info.station ? `<dt>最寄り駅</dt><dd>${esc(p.info.station)}</dd>` : ''}
+      ${p.info.access ? `<dt>アクセス</dt><dd>${esc(p.info.access)}</dd>` : ''}
+      ${p.info.parking ? `<dt>駐車場</dt><dd>${esc(p.info.parking)}</dd>` : ''}
+      ${p.info.bath ? `<dt>お風呂</dt><dd>${esc(p.info.bath)}</dd>` : ''}
+    </dl>
+    ${p.info.special ? `<details><summary>宿の紹介文</summary><div class="pre sub">${esc(p.info.special)}</div></details>` : ''}
+    <div class="row wrap" style="margin-top:6px"><span class="sub grow">${esc(p.info.source)}から ${fmtDate(p.info.fetchedAt)} に取得</span>
+    ${p.info.rakutenUrl ? `<a class="btn ghost small" href="${esc(p.info.rakutenUrl)}" target="_blank" rel="noopener">楽天トラベルで見る</a>` : ''}</div>
+  </div>` : ''}
+  <div class="card" style="background:#fff8dc">
+    <div class="sec" style="margin-top:0">わたしの攻略メモ</div>
+    <div class="pre">${p.memo ? esc(p.memo) : '<span class="sub">「編集」から書けるよ（例：昼どきは混む、早めに着くとお得）</span>'}</div>
+  </div>
+  <div class="sec">訪問の記録</div>
+  ${visits.map((v, i) => `
+    <div class="card">
+      <div class="row"><div class="grow"><b>${fmtDT(v.visitedAt)}</b>${v.draft ? ' <span class="badge gray">あとで整理</span>' : ''}
+        <div class="sub">${v.tripId && trips[v.tripId] ? `🧳 <a href="#trip-${esc(v.tripId)}">${esc(trips[v.tripId].title)}</a>` : '旅行なし'}</div></div>
+        <a class="btn ghost small" href="#visit-edit-${esc(v.id)}">編集</a></div>
+      <div class="row wrap" style="margin:6px 0">${stars(v.rating)} ${v.again ? `<span class="badge ${v.again==='yes'?'pink':'gray'}">${AGAIN_N[v.again]}</span>` : ''} ${v.price!==''&&v.price!=null ? yen(v.price) : ''}</div>
+      ${v.items ? `<div>🍽️ ${esc(v.items)}</div>` : ''}
+      ${v.memo ? `<div class="pre sub">${esc(v.memo)}</div>` : ''}
+      ${vphotos[i].length ? `<div class="photos" style="margin-top:8px">${vphotos[i].map(ph => `<a class="ph" href="${blobURL(ph.blob)}" target="_blank"><img src="${blobURL(ph.thumb||ph.blob)}" alt=""></a>`).join('')}</div>` : ''}
+    </div>`).join('') || `<div class="empty">まだ訪問の記録がないよ</div>`}
+  <a href="#quick-p-${esc(id)}" class="btn mint block" style="display:block;text-align:center;text-decoration:none">＋ ここにまた来た！</a>
+  <div class="row" style="margin-top:14px">
+    <a href="#place-edit-${esc(id)}" class="btn ghost grow" style="text-align:center;text-decoration:none">✏️ 編集</a>
+    <button class="btn danger grow" id="delPlace">削除</button>
+  </div>`;
+}
+async function afterPlace(id){
+  const b = $('#delPlace'); if (!b) return;
+  b.onclick = async () => {
+    const vs = await byIdx('visits', 'placeId', id);
+    if (vs.length) return ask(`訪問の記録が${vs.length}件あるから削除できないよ。\n先に訪問の記録を消してね（記録を守るためだよ）。`, 'わかった');
+    if (!await ask('この場所を削除する？', '削除する', true)) return;
+    await del('places', id); toast('削除したよ'); go('#places');
+  };
+}
+
+/* ========== 画面：場所の編集 ========== */
+async function viewPlaceEdit(id){
+  const p = await get('places', id);
+  setHeader('✏️ 場所を編集', true);
+  if (!p) return `<div class="empty">見つからなかったよ</div>`;
+  return `<form id="pf" class="card">
+    <label class="f">名前</label><input type="text" name="name" value="${esc(p.name)}" required>
+    <label class="f">種類</label>${chipsHTML('cat', CATS.map(c => [c[0], c[1]+' '+c[2]]), p.category)}
+    <div class="row"><div class="grow"><label class="f">都道府県</label><select name="pref">${prefOptions(p.pref)}</select></div></div>
+    <button type="button" class="btn ghost small" id="rkBtn" style="margin-top:12px">🏨 楽天トラベルから宿の情報を入れる</button>
+    <div id="rkSum">${p.info ? `<p class="sub">${esc(p.info.source)}の情報あり（${fmtDate(p.info.fetchedAt)} 取得）</p>` : ''}</div>
+    <label class="f">住所</label><input type="text" name="address" value="${esc(p.address)}">
+    <label class="f">電話番号</label><input type="text" inputmode="tel" name="tel" value="${esc(p.tel)}">
+    <label class="f">公式サイトなどのURL</label><input type="url" name="url" value="${esc(p.url)}" placeholder="https://">
+    <label class="f">わたしの攻略メモ</label><textarea name="memo" style="min-height:120px" placeholder="例：昼どきは混むから11時前に行く">${esc(p.memo)}</textarea>
+    ${p.lat != null && p.lat !== '' ? `<p class="sub">位置：${(+p.lat).toFixed(5)}, ${(+p.lng).toFixed(5)}　<button type="button" class="btn ghost small" id="clrPos">位置を消す</button></p>` : ''}
+    <button class="btn block" style="margin-top:16px">保存する</button>
+  </form>`;
+}
+async function afterPlaceEdit(id){
+  const f = $('#pf'); if (!f) return; bindPickers(f);
+  let clearPos = false, fetched = null;
+  const c = $('#clrPos'); if (c) c.onclick = () => { clearPos = true; c.parentElement.textContent = '位置は保存時に消えるよ'; };
+  $('#rkBtn').onclick = async () => {
+    const h = await pickHotel(f.querySelector('[name=name]').value.trim()); if (!h) return;
+    fetched = h;
+    if (h.address) f.address.value = h.address;
+    if (h.tel) f.tel.value = h.tel;
+    if (h.pref) f.pref.value = h.pref;
+    $('#rkSum').innerHTML = hotelSummary(h, false) + '<p class="sub">名前はそのまま。保存すると反映されるよ</p>';
+  };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(f));
+    const p = await get('places', id);
+    Object.assign(p, {name: fd.name.trim(), category: chipVal(f, 'cat') || 'other', pref: fd.pref, address: fd.address.trim(), tel: fd.tel.trim(), url: fd.url.trim(), memo: fd.memo, updatedAt: new Date().toISOString()});
+    if (clearPos) { p.lat = ''; p.lng = ''; }
+    if (fetched) { p.info = hotelInfo(fetched); if (fetched.lat !== '') { p.lat = fetched.lat; p.lng = fetched.lng; } }
+    await put('places', p); toast('保存したよ');
+    location.replace('#place-' + id);
+  };
+}
+
+/* ========== 画面：サクッと登録／訪問の編集 ========== */
+async function viewVisit(mode, arg){
+  // mode: 'new' | 'edit'
+  const v = mode === 'edit' ? await get('visits', arg) : null;
+  if (mode === 'edit' && !v) { setHeader('記録', true); return `<div class="empty">見つからなかったよ</div>`; }
+  setHeader(mode === 'edit' ? '✏️ 訪問を編集' : '📸 サクッと登録', mode === 'edit' || !!arg);
+  const trips = (await all('trips')).sort((a,b) => (b.startDate||'').localeCompare(a.startDate||''));
+  let tripSel = v ? v.tripId : '';
+  if (!v) {
+    if (arg && arg.startsWith('t:')) tripSel = arg.slice(2);
+    else tripSel = (await currentTrip())?.id || '';
+  }
+  return `<form id="vf">
+  <div class="card">
+    <label class="f" style="margin-top:0">📍 どこ？</label>
+    <div id="placeBox"></div>
+    <div id="gpsLine" class="sub" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <label class="f" style="margin-top:0">📷 写真</label><div id="pp"></div>
+  </div>
+  <div class="card">
+    <label class="f" style="margin-top:0">また行きたい？</label>${chipsHTML('again', AGAIN, v?.again)}
+    <label class="f">満足度</label>${starsHTML('rating', v?.rating)}
+    <label class="f">旅行</label>
+    <select name="tripId"><option value="">（旅行なし）</option>${trips.map(t => `<option value="${esc(t.id)}" ${t.id===tripSel?'selected':''}>${esc(t.title || '（無題）')}　${fmtDate(t.startDate)}</option>`).join('')}</select>
+    <details ${v ? 'open' : ''}><summary>くわしく書く（あとからでもOK）</summary>
+      <label class="f">日時</label><input type="datetime-local" name="visitedAt" value="${esc(v?.visitedAt || nowLocal())}">
+      <label class="f">食べたもの・買ったもの</label><input type="text" name="items" value="${esc(v?.items)}">
+      <label class="f">料金（円）</label><input type="number" inputmode="numeric" min="0" name="price" value="${esc(v?.price)}">
+      <label class="f">感想・メモ</label><textarea name="memo">${esc(v?.memo)}</textarea>
+      <label class="row" style="margin-top:10px;gap:8px"><input type="checkbox" name="draft" ${v?.draft ? 'checked' : ''} style="width:22px;height:22px"> あとで整理する印をつける</label>
+    </details>
+  </div>
+  <button class="btn block">保存する</button>
+  ${v ? `<button type="button" class="btn danger block" id="delVisit" style="margin-top:12px">この訪問を削除</button>` : ''}
+  </form>`;
+}
+async function afterVisit(mode, arg){
+  const f = $('#vf'); if (!f) return; bindPickers(f);
+  const v = mode === 'edit' ? await get('visits', arg) : null;
+  const places = await all('places');
+  let sel = v ? places.find(p => p.id === v.placeId) : (arg && arg.startsWith('p:') ? places.find(p => p.id === arg.slice(2)) : null);
+  let pos = v && v.lat != null && v.lat !== '' ? {lat: v.lat, lng: v.lng} : null;
+  let newName = '', newCat = '', fetched = null;
+  const visitId = v ? v.id : uid();
+  const pp = photoPicker($('#pp'), v ? await existingFor('visit:' + visitId) : []);
+  const box = $('#placeBox');
+
+  function nearby(){
+    if (!pos) return [];
+    return places.filter(p => p.lat != null && p.lat !== '').map(p => [p, distM(pos, p)]).filter(x => x[1] < 500).sort((a,b) => a[1]-b[1]).slice(0, 4);
+  }
+  function drawPlace(){
+    if (sel) {
+      box.innerHTML = `<div class="selplace"><span style="font-size:24px">${CAT[sel.category]?.e || '📌'}</span><div class="grow"><b>${esc(sel.name)}</b><div class="sub">登録ずみの場所</div></div><button type="button" class="btn ghost small" id="unsel">変える</button></div>`;
+      $('#unsel').onclick = () => { sel = null; drawPlace(); };
+      return;
+    }
+    box.innerHTML = `<input type="text" id="pname" placeholder="お店・施設の名前" value="${esc(newName)}" autocomplete="off">
+      <div id="sugg"></div>
+      <button type="button" class="btn ghost small" id="rkBtn" style="margin-top:8px">🏨 楽天トラベルで宿を探す</button>
+      ${fetched ? hotelSummary(fetched, true) : ''}
+      <label class="f">種類</label>${chipsHTML('cat', CATS.map(c => [c[0], c[1]+' '+c[2]]), newCat)}`;
+    bindPickers(box);
+    box.querySelector('[data-chips="cat"]').addEventListener('pick', () => newCat = chipVal(box, 'cat'));
+    const inp = $('#pname');
+    inp.oninput = () => { newName = inp.value; drawSugg(); };
+    $('#rkBtn').onclick = async () => {
+      const h = await pickHotel(newName.trim()); if (!h) return;
+      const same = places.find(p => p.info?.hotelNo && String(p.info.hotelNo) === String(h.hotelNo));
+      if (same) { sel = same; fetched = null; toast('前に登録した宿だったよ'); drawPlace(); return; }
+      fetched = h; newName = h.name;
+      if (!['onsenyado', 'hotel'].includes(newCat)) newCat = guessCat(h);
+      drawPlace();
+    };
+    const rc = $('#rkClr'); if (rc) rc.onclick = () => { fetched = null; drawPlace(); };
+    drawSugg();
+  }
+  function drawSugg(){
+    const q = newName.trim().toLowerCase();
+    const hits = q ? places.filter(p => p.name.toLowerCase().includes(q)).slice(0, 5).map(p => [p, null]) : nearby();
+    const s = $('#sugg'); if (!s) return;
+    s.className = hits.length ? 'sugg' : '';
+    s.innerHTML = hits.map(([p, d]) => `<button type="button" data-pid="${esc(p.id)}">${CAT[p.category]?.e || '📌'} ${esc(p.name)} <span class="sub">${d != null ? `${Math.round(d)}m先` : esc(p.pref || '')}・前にも登録</span></button>`).join('');
+    s.onclick = e => { const b = e.target.closest('[data-pid]'); if (b) { sel = places.find(p => p.id === b.dataset.pid); drawPlace(); } };
+  }
+  function drawGps(msg){
+    const g = $('#gpsLine');
+    g.innerHTML = (pos ? `📡 現在地：${(+pos.lat).toFixed(4)}, ${(+pos.lng).toFixed(4)}${pos.acc ? `（誤差 約${Math.round(pos.acc)}m）` : ''} ` : (msg || '位置はなしでも保存できるよ ')) +
+      `<button type="button" class="btn ghost small" id="gpsBtn">${pos ? '取り直す' : '📡 現在地を取る'}</button>` +
+      (pos ? ` <button type="button" class="btn ghost small" id="gpsClr">位置なし</button>` : '');
+    $('#gpsBtn').onclick = getGps;
+    if (pos) $('#gpsClr').onclick = () => { pos = null; drawGps(); drawSugg(); };
+  }
+  function getGps(){
+    if (!navigator.geolocation) return drawGps('この環境では位置が取れないよ ');
+    drawGps('📡 位置を取得中… ');
+    navigator.geolocation.getCurrentPosition(
+      p => { pos = {lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy}; drawGps(); if (!sel) drawSugg(); },
+      () => drawGps('位置が取れなかったよ（名前だけで保存できるよ） '),
+      {enableHighAccuracy: true, timeout: 15000, maximumAge: 60000});
+  }
+  drawPlace(); drawGps();
+  if (!v) getGps();
+
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (pp.busy) return toast('写真の準備が終わるまで待ってね');
+    const fd = Object.fromEntries(new FormData(f));
+    const stamp = new Date().toISOString();
+    let place = sel;
+    if (!place) {
+      if (!newName.trim()) { toast('場所の名前を入れてね'); $('#pname')?.focus(); return; }
+      const trip = fd.tripId ? await get('trips', fd.tripId) : null;
+      place = {id: uid(), name: newName.trim(), category: newCat || 'other', pref: trip?.pref || '', address: '', tel: '', url: '', memo: '',
+        lat: pos ? pos.lat : '', lng: pos ? pos.lng : '', createdAt: stamp, updatedAt: stamp};
+      if (fetched) Object.assign(place, {pref: fetched.pref || place.pref, address: fetched.address, tel: fetched.tel,
+        lat: fetched.lat !== '' ? fetched.lat : place.lat, lng: fetched.lng !== '' ? fetched.lng : place.lng, info: hotelInfo(fetched)});
+      await put('places', place);
+    } else if (pos && (place.lat == null || place.lat === '')) {
+      place = {...place, lat: pos.lat, lng: pos.lng, updatedAt: stamp}; await put('places', place);
+    }
+    const rec = {...(v || {createdAt: stamp}), id: visitId, placeId: place.id, tripId: fd.tripId || '',
+      visitedAt: fd.visitedAt || nowLocal(), lat: pos ? pos.lat : '', lng: pos ? pos.lng : '',
+      again: chipVal(f, 'again'), rating: starVal(f, 'rating'), items: fd.items || '', price: numOrEmpty(fd.price || ''),
+      memo: fd.memo || '', draft: !!fd.draft, updatedAt: stamp};
+    await put('visits', rec);
+    await applyPhotoChanges('visit:' + visitId, pp);
+    maybePersist();
+    toast(v ? '保存したよ' : '登録したよ 📸');
+    location.replace('#place-' + place.id);
+  };
+  const dv = $('#delVisit');
+  if (dv) dv.onclick = async () => {
+    if (!await ask('この訪問の記録と写真を削除する？\n場所そのものは残るよ。', '削除する', true)) return;
+    await deletePhotos('visit:' + visitId); await del('visits', visitId);
+    toast('削除したよ'); location.replace('#place-' + v.placeId);
+  };
+}
+
+/* ========== 画面：バックアップ ========== */
+async function viewBackup(){
+  setHeader('💾 バックアップ');
+  let persisted = null, est = null;
+  try { persisted = await navigator.storage?.persisted?.(); est = await navigator.storage?.estimate?.(); } catch {}
+  const lastBk = await getMeta('lastBackup');
+  const rk = await getMeta('rakuten');
+  const mb = n => (n / 1024 / 1024).toFixed(1) + 'MB';
+  return `
+  <div class="card">
+    <div class="sec" style="margin-top:0">データのようす</div>
+    <dl class="kv">
+      <dt>使っている容量</dt><dd>${est ? mb(est.usage) : '不明'}${est?.quota ? `（上限の目安 ${mb(est.quota)}）` : ''}</dd>
+      <dt>消えにくい設定</dt><dd>${persisted == null ? '不明' : persisted ? '✅ オン' : '⚠️ まだ'}</dd>
+      <dt>前回の書き出し</dt><dd>${lastBk ? fmtDT(lastBk.slice(0,16)) : 'まだしてないよ'}</dd>
+    </dl>
+    ${persisted === false ? `<button class="btn mint small" id="persistBtn" style="margin-top:10px">消えにくくするようお願いする</button>
+      <p class="sub">ホーム画面に追加してから押すと、許可されやすいよ。</p>` : ''}
+  </div>
+  <div class="card">
+    <div class="sec" style="margin-top:0">書き出し（バックアップ）</div>
+    <p class="sub">旅行・場所・訪問・写真をぜんぶ1つのファイルにして保存するよ。Googleドライブなど、スマホの外にも置いておくと安心。</p>
+    <button class="btn block" id="expBtn">📦 全部書き出す</button>
+    <div id="expMsg" class="sub" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <div class="sec" style="margin-top:0">読み込み（復元）</div>
+    <p class="sub">書き出したファイルから戻すよ。今あるデータは消さずに、同じ記録は上書き、ない記録は追加する方式だよ。</p>
+    <label class="btn ghost block" style="text-align:center">📂 ファイルを選ぶ<input type="file" accept=".json,application/json" hidden id="impIn"></label>
+    <div id="impMsg" class="sub" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <div class="sec" style="margin-top:0">🏨 楽天トラベル検索の設定</div>
+    <p class="sub">楽天ウェブサービスで発行した値を入れてね。このスマホの中だけに保存して、バックアップファイルには入れないよ。</p>
+    <form id="rkf">
+      <label class="f">アプリID（applicationId）</label><input type="text" name="appId" value="${esc(rk?.appId)}" autocomplete="off" spellcheck="false">
+      <label class="f">アクセスキー（accessKey）</label><input type="text" name="accessKey" value="${esc(rk?.accessKey)}" autocomplete="off" spellcheck="false">
+      <p class="sub">楽天に登録するWebサイトURL：<b>${esc(location.origin)}</b></p>
+      <div class="row"><button class="btn mint grow">保存する</button><button type="button" class="btn ghost grow" id="rkTest">ためしに検索</button></div>
+    </form>
+  </div>
+  <p class="sub" style="text-align:center">日本旅行図鑑 v1.1・データ形式 1</p>`;
+}
+const blobToDataURL = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); });
+const dataURLToBlob = async d => (await fetch(d)).blob();
+async function afterBackup(){
+  const rkf = $('#rkf');
+  const saveRk = async () => { const fd = Object.fromEntries(new FormData(rkf)); await setMeta('rakuten', {appId: fd.appId.trim(), accessKey: fd.accessKey.trim()}); };
+  rkf.onsubmit = async e => { e.preventDefault(); await saveRk(); toast('保存したよ'); };
+  $('#rkTest').onclick = async () => { await saveRk(); const h = await pickHotel('箱根'); if (h) toast(`「${h.name}」が取れたよ！`); };
+  const pb = $('#persistBtn');
+  if (pb) pb.onclick = async () => { let ok = false; try { ok = await navigator.storage.persist(); } catch {} toast(ok ? '✅ オンになったよ' : 'まだ許可されなかったよ'); render(); };
+  $('#expBtn').onclick = async () => {
+    const btn = $('#expBtn'), msg = $('#expMsg');
+    btn.disabled = true;
+    try {
+      const [trips, places, visits, meta, photos] = await Promise.all([all('trips'), all('places'), all('visits'), all('meta'), all('photos')]);
+      const out = [];
+      for (let i = 0; i < photos.length; i++) {
+        msg.textContent = `写真を準備中… ${i+1}/${photos.length}`;
+        const p = photos[i];
+        out.push({id: p.id, owner: p.owner, order: p.order, createdAt: p.createdAt, blob: await blobToDataURL(p.blob), thumb: p.thumb ? await blobToDataURL(p.thumb) : ''});
+      }
+      const data = {app: 'nihon-ryokou-zukan', format: 1, exportedAt: new Date().toISOString(), trips, places, visits, photos: out, meta: meta.filter(m => !['lastBackup', 'rakuten'].includes(m.key))};
+      const file = new Blob([JSON.stringify(data)], {type: 'application/json'});
+      const d = new Date();
+      const name = `ryokou-zukan-${todayStr().replace(/-/g,'')}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      await setMeta('lastBackup', nowLocal());
+      msg.textContent = `✅ ${name}（${(file.size/1024/1024).toFixed(1)}MB）を書き出したよ。旅行${trips.length}・場所${places.length}・訪問${visits.length}・写真${photos.length}`;
+    } catch (err) {
+      msg.textContent = '書き出しに失敗したよ：' + (err?.message || err);
+    }
+    btn.disabled = false;
+  };
+  $('#impIn').onchange = async e => {
+    const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+    const msg = $('#impMsg');
+    let data;
+    try { data = JSON.parse(await file.text()); } catch { msg.textContent = '読めないファイルだったよ'; return; }
+    if (data?.app !== 'nihon-ryokou-zukan' || data.format !== 1) { msg.textContent = 'このアプリのバックアップじゃないみたい'; return; }
+    const n = k => (data[k] || []).length;
+    if (!await ask(`${fmtDT((data.exportedAt||'').slice(0,16))} のバックアップ\n旅行${n('trips')}・場所${n('places')}・訪問${n('visits')}・写真${n('photos')}\n\nこれを読み込む？（今のデータは消えないよ）`, '読み込む')) return;
+    try {
+      for (const k of ['trips', 'places', 'visits']) for (const o of data[k] || []) await put(k, o);
+      for (const m of data.meta || []) await put('meta', m);
+      const ph = data.photos || [];
+      for (let i = 0; i < ph.length; i++) {
+        msg.textContent = `写真をもどし中… ${i+1}/${ph.length}`;
+        const p = ph[i];
+        await put('photos', {id: p.id, owner: p.owner, order: p.order, createdAt: p.createdAt, blob: await dataURLToBlob(p.blob), thumb: p.thumb ? await dataURLToBlob(p.thumb) : null});
+      }
+      msg.textContent = '✅ 復元できたよ！';
+      toast('復元できたよ');
+    } catch (err) { msg.textContent = '途中で失敗したよ：' + (err?.message || err); }
+  };
+}
+
+/* ========== ルーター ========== */
+async function render(){
+  urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+  const h = location.hash.slice(1) || 'home';
+  let html, after = null, key = '';
+  let m;
+  if (h === 'home') { key = 'home'; html = await viewHome(); }
+  else if (h === 'trips') { key = 'trips'; html = await viewTrips(); }
+  else if ((m = h.match(/^trip-edit-(.+)$/))) { key = 'trips'; html = await viewTripEdit(m[1]); after = () => afterTripEdit(m[1]); }
+  else if ((m = h.match(/^trip-(.+)$/))) { key = 'trips'; html = await viewTrip(m[1]); after = () => afterTrip(m[1]); }
+  else if (h === 'places') { key = 'places'; html = await viewPlaces(); after = afterPlaces; }
+  else if ((m = h.match(/^place-edit-(.+)$/))) { key = 'places'; html = await viewPlaceEdit(m[1]); after = () => afterPlaceEdit(m[1]); }
+  else if ((m = h.match(/^place-(.+)$/))) { key = 'places'; html = await viewPlace(m[1]); after = () => afterPlace(m[1]); }
+  else if (h === 'quick') { key = 'quick'; html = await viewVisit('new', ''); after = () => afterVisit('new', ''); }
+  else if ((m = h.match(/^quick-p-(.+)$/))) { key = 'quick'; html = await viewVisit('new', 'p:' + m[1]); after = () => afterVisit('new', 'p:' + m[1]); }
+  else if ((m = h.match(/^quick-(.+)$/))) { key = 'quick'; html = await viewVisit('new', 't:' + m[1]); after = () => afterVisit('new', 't:' + m[1]); }
+  else if ((m = h.match(/^visit-edit-(.+)$/))) { key = 'places'; html = await viewVisit('edit', m[1]); after = () => afterVisit('edit', m[1]); }
+  else if (h === 'backup') { key = 'backup'; html = await viewBackup(); after = afterBackup; }
+  else { key = 'home'; html = await viewHome(); }
+  $('#main').innerHTML = html;
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === key));
+  window.scrollTo(0, 0);
+  if (after) await after();
+}
+
+(async () => {
+  try {
+    db = await openDB();
+  } catch (err) {
+    $('#main').innerHTML = `<div class="card">データベースが開けなかったよ。<br><span class="sub">${esc(err?.message || err)}</span></div>`;
+    return;
+  }
+  window.addEventListener('hashchange', () => render().catch(showErr));
+  render().catch(showErr);
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+function showErr(err){ console.error(err); toast('エラー：' + (err?.message || err)); }
+}
+</script>
+</body>
+</html>
