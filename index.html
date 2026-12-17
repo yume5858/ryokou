@@ -4,127 +4,178 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>日本旅行図鑑</title>
-<meta name="theme-color" content="#f58fa5">
+<meta name="claude:search" content="自分用の国内旅行の記録アプリ。旅行・泊まった宿・立ち寄ったお店を写真や評価つきで記録する。赤い壁とピンクの床のレトロRPG風デザインで、ドット絵の街を人や動物が歩く。">
+<meta name="theme-color" content="#d0304a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff7f2;--card:#fff;--ink:#5b4148;--sub:#9a8288;--pink:#f58fa5;--pink2:#ffe3ea;--mint:#7fcfb8;--mint2:#e2f6f0;--yellow:#ffd66b;--line:#f3dfe3;--r:18px}
+/* レトロRPG風：ドット文字・二重ふちのウィンドウ・しましま背景 */
+:root{color-scheme:dark;--win:#2a1622;--ink:#fff3e0;--sub:#ecc4cf;--pink:#ff9ab8;--pink2:#5a2a4c;--mint:#9ee6c8;--mint2:#173d38;--yellow:#ffd27a;--gold:#f3c07a;--line:#6a3a4e;--r:12px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;padding-bottom:96px;overflow-x:clip}
+body{color:var(--ink);font:16px/1.65 "DotGothic16","Zen Maru Gothic","Noto Sans JP",sans-serif;padding-bottom:104px;overflow-x:clip;
+  background:linear-gradient(#d0304a 0 150px,#8e1c34 150px 158px,#f0d6c0 158px 162px,transparent 162px) top/100% 162px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Crect width='48' height='24' fill='%23f5a3bd'/%3E%3Cpath d='M0 12L24 0L48 12L24 24Z' fill='%23fbc8d7'/%3E%3C/svg%3E") 0 0/48px 24px,#f5a3bd}
 a{color:inherit}
-h1,h2,h3{margin:0;line-height:1.25}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:400}
+b{font-weight:400;color:var(--yellow)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-header.top{background:var(--pink);color:#fff;padding:14px 16px 18px;border-radius:0 0 26px 26px;display:flex;align-items:center;gap:10px}
-header.top h1{font-size:20px;font-weight:900;flex:1}
-header.top .back{background:rgba(255,255,255,.25);border:0;color:#fff;border-radius:999px;width:40px;height:40px;font-size:20px}
-main{max-width:720px;margin:0 auto;padding:14px 14px 0}
+/* ウィンドウ（二重ふち） */
+.card,.list .item,header.top,nav.bottom,.modal .box,.toast,.hero,.menu a,.note,.empty,.sec,.cover,.photos .ph{
+  background:var(--win);color:#fff;border:4px solid var(--gold);border-radius:var(--r);box-shadow:inset 0 0 0 2px #8a4a32,0 0 0 2px #4a1426,3px 5px 0 2px rgba(110,20,50,.3)}
+.card.mint,.stay,.selplace{--win:#173d38}
+.card.banana,.note{--win:#3d3214}
+.card.straw{--win:#4a1d35}
 
-.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 3px 0 var(--line)}
+header.top{margin:10px 10px 0;padding:10px 12px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:19px;flex:1}
+header.top .back{background:none;border:2px solid var(--gold);color:#fff;border-radius:8px;width:40px;height:40px;font-size:18px}
+main{max-width:720px;margin:0 auto;padding:16px 14px 0}
+
+.card{padding:14px;margin-bottom:14px}
 .row{display:flex;gap:10px;align-items:center}
 .wrap{flex-wrap:wrap}
 .grow{flex:1}
 .sub{color:var(--sub);font-size:14px}
-.sec{font-size:17px;font-weight:900;margin:18px 4px 8px;display:flex;align-items:center;gap:6px}
-.sec::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pink)}
-.btn{border:0;border-radius:999px;padding:11px 18px;min-height:44px;font-weight:700;background:var(--pink);color:#fff;box-shadow:0 3px 0 #d9718a}
-.btn.mint{background:var(--mint);box-shadow:0 3px 0 #5fae98}
-.btn.ghost{background:var(--pink2);color:var(--ink);box-shadow:none}
-.btn.danger{background:#fff;color:#d2546f;border:2px solid #f5b8c5;box-shadow:none}
-.btn.small{padding:6px 14px;min-height:36px;font-size:14px}
+.sec{font-size:16px;margin:18px 2px 10px;display:inline-flex;align-items:center;gap:6px;padding:3px 12px 3px 10px}
+.card .sec{box-shadow:none;border-width:2px;margin-top:4px}
+.sec::before{content:"◆";color:#f39a3d}
+.btn{border:3px solid var(--gold);border-radius:8px;padding:9px 16px;min-height:44px;background:var(--pink);color:#3a1020;box-shadow:0 0 0 2px #3a1020,3px 4px 0 2px #3a1020;text-decoration:none;display:inline-block}
+.btn::before{content:"◆ ";visibility:hidden;font-size:.8em}
+.btn:hover::before,.btn:focus-visible::before,.btn:active::before{visibility:visible}
+.btn.mint{background:var(--mint)}
+.btn.ghost{background:var(--win);color:#fff}
+.btn.danger{background:var(--win);color:var(--pink);border-color:var(--pink)}
+.btn.small{padding:4px 12px;min-height:36px;font-size:14px}
 .btn.block{width:100%}
-.btn:active{transform:translateY(2px);box-shadow:none}
+.btn:active{transform:translate(2px,3px);box-shadow:0 0 0 2px #3a1020}
 .btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 
-label.f{display:block;font-weight:700;font-size:14px;margin:12px 2px 4px}
-input[type=text],input[type=number],input[type=date],input[type=datetime-local],input[type=url],input[type=search],select,textarea{width:100%;font-size:16px;padding:11px 13px;border:2px solid var(--line);border-radius:14px;background:#fff}
+label.f{display:block;font-size:14px;margin:12px 2px 4px;color:var(--yellow)}
+input[type=text],input[type=number],input[type=date],input[type=datetime-local],input[type=url],input[type=search],select,textarea{width:100%;font-size:16px;padding:10px 12px;border:3px solid var(--gold);border-radius:8px;background:#fdf8ec;color:#3a1020;color-scheme:light}
 textarea{min-height:84px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px}
-.chip.on{background:var(--pink2);border-color:var(--pink);font-weight:700}
+.chip{border:2px solid var(--line);background:var(--win);color:#fff;border-radius:8px;padding:6px 10px;min-height:40px;font-size:14px}
+.chip.on{border-color:#fff;background:var(--pink);color:#3a1020}
+.chip.on::before{content:"◆"}
 .stars{display:flex;gap:2px}
-.stars button{border:0;background:none;font-size:28px;line-height:1;padding:4px;color:#e9d6da}
+.stars button{border:0;background:none;font-size:28px;line-height:1;padding:4px;color:#4a4680}
 .stars button.on{color:var(--yellow)}
-.starv{color:#f2b62b;letter-spacing:1px}
+.starv{color:var(--yellow);letter-spacing:1px}
 
-.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.photos .ph{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--pink2)}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:3px}
+.photos .ph{position:relative;aspect-ratio:1;overflow:hidden;border-width:2px;box-shadow:0 0 0 2px #3a1020}
 .photos img{width:100%;height:100%;object-fit:cover;display:block}
-.photos .x{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:16px}
-.badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--mint2);color:#2f7c68;font-weight:700}
-.badge.pink{background:var(--pink2);color:#c4506c}
-.badge.gray{background:#f1ecec;color:#8b7b7e}
-.list .item{display:flex;gap:12px;align-items:center;text-decoration:none;padding:10px;border-radius:16px;background:#fff;margin-bottom:8px;box-shadow:0 3px 0 var(--line)}
-.thumb{width:62px;height:62px;border-radius:14px;flex:none;object-fit:cover;background:var(--pink2);display:grid;place-items:center;font-size:28px}
-.empty{text-align:center;color:var(--sub);padding:26px 10px}
-.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.photos .x{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:6px;border:2px solid var(--gold);background:#1c0d17;color:#fff;font-size:15px}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;background:var(--mint);color:#3a1020}
+.badge.pink{background:var(--pink)}
+.badge.gray{background:#8a86a8}
+.list .item{display:flex;gap:12px;align-items:center;text-decoration:none;padding:10px;margin-bottom:12px}
+.thumb{width:62px;height:62px;border-radius:6px;flex:none;object-fit:cover;background:#2c2858;border:2px solid var(--gold);display:grid;place-items:center;font-size:28px}
+.empty{display:block;text-align:center;color:#fff;padding:20px 12px;margin:6px 0 14px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);padding:10px 16px;font-size:15px;z-index:50;opacity:0;transition:opacity .15s;pointer-events:none;width:min(92vw,420px)}
+.toast::before{content:"◆ ";color:#f39a3d}
 .toast.show{opacity:1}
-.modal{position:fixed;inset:0;background:rgba(60,30,40,.45);display:grid;place-items:center;z-index:60;padding:20px}
-.modal .box{background:#fff;border-radius:22px;padding:20px;max-width:380px;width:100%}
+.modal{position:fixed;inset:0;background:rgba(60,10,30,.55);display:grid;place-items:center;z-index:60;padding:20px}
+.modal .box{padding:18px;max-width:380px;width:100%}
 .modal p{white-space:pre-wrap;margin:0 0 16px}
-.note{background:#fff8dc;border-radius:14px;padding:10px 12px;font-size:14px}
-details summary{font-weight:700;cursor:pointer;padding:8px 2px}
+.modal p::before{content:"◆ ";color:var(--yellow)}
+.note{padding:10px 12px;font-size:14px}
+details summary{cursor:pointer;padding:8px 2px;color:var(--yellow)}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
 .kv dt{color:var(--sub)}
 .kv dd{margin:0;overflow-wrap:anywhere}
 .pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.pix{image-rendering:pixelated;image-rendering:crisp-edges}
+.ico{width:1.35em;height:1.35em;vertical-align:-.3em}
+.ico.big{width:36px;height:36px;vertical-align:middle}
+.thumb .ico{width:70%;height:70%}
+nav.bottom a b img{width:30px;height:30px;display:block;margin:0 auto}
+.menu a span .ico{width:40px;height:40px}
 </style>
 </head>
 <body>
 
 <style>
-nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:40}
-nav.bottom a{text-decoration:none;text-align:center;font-size:11px;color:var(--sub);padding:4px 0;display:block}
-nav.bottom a b{display:block;font-size:22px;line-height:1.2}
-nav.bottom a.on{color:#d2546f;font-weight:700}
-nav.bottom a.fab{background:var(--pink);color:#fff;border-radius:22px;margin:-22px 4px 0;padding:10px 0 8px;box-shadow:0 4px 0 #d9718a;font-weight:700}
-.hero{background:linear-gradient(180deg,#ffd9e2 0%,#fff0e6 100%);border-radius:26px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:center;gap:10px}
-.hero h2{font-size:26px;font-weight:900}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
-.stats div{background:rgba(255,255,255,.75);border-radius:14px;padding:6px 2px;text-align:center;font-size:10px;color:var(--sub);white-space:nowrap;overflow:hidden}
-.stats b{display:block;font-size:20px;color:var(--ink)}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.menu a{text-decoration:none;background:#fff;border-radius:18px;padding:14px;box-shadow:0 3px 0 var(--line);font-weight:700}
-.menu a span{display:block;font-size:28px}
-.cover{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--pink2);margin-bottom:12px}
+nav.bottom{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:4px;z-index:40}
+nav.bottom a{text-decoration:none;text-align:center;font-size:11px;color:var(--sub);padding:4px 0;display:block;border-radius:6px}
+nav.bottom a b{display:block;font-size:22px;line-height:1.2;color:inherit}
+nav.bottom a.on{color:var(--yellow)}
+nav.bottom a.on:not(.fab)::before{content:"◆";font-size:10px}
+nav.bottom a.fab{background:var(--pink);color:#3a1020;border:3px solid var(--gold);margin:-20px 2px 0;padding:8px 0 6px;box-shadow:0 0 0 2px #3a1020}
+.hero{padding:14px;margin-bottom:16px;display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:12px;--win:#3a1530}
+.hero img{width:120px;height:120px;border:3px solid var(--gold);border-radius:8px;display:block;background:#1d1b3a}
+.hero h2{font-size:22px;color:var(--yellow)}
+.hero .say{font-size:15px;margin:4px 0 0}
+.hero .say::before{content:"◆ ";color:var(--yellow)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;grid-column:1/-1}
+.stats div{border:2px solid var(--gold);border-radius:6px;padding:4px 2px;text-align:center;font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;background:#1c0d17}
+.stats b{display:block;font-size:20px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:6px}
+.menu a{text-decoration:none;padding:12px}
+.menu a span{display:block;font-size:26px}
+.cover{overflow:hidden;aspect-ratio:16/9;margin-bottom:16px}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
-.sugg button{display:block;width:100%;text-align:left;border:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 12px;min-height:44px}
-.sugg{border:2px solid var(--line);border-top:0;border-radius:0 0 14px 14px;overflow:hidden;margin-top:-6px}
-.selplace{display:flex;align-items:center;gap:8px;background:var(--mint2);border-radius:14px;padding:10px 12px}
+.sugg button{display:block;width:100%;text-align:left;border:0;background:var(--win);color:#fff;border-bottom:1px solid var(--line);padding:10px 12px;min-height:44px}
+.sugg{border:3px solid var(--gold);border-top:0;border-radius:0 0 8px 8px;overflow:hidden;margin-top:-4px}
+.dish{border:2px dashed var(--line);border-radius:8px;padding:8px;margin-bottom:8px}
+.dish .stars button{font-size:22px;padding:2px}
+.dishv{display:flex;gap:10px;align-items:center;margin-top:8px}
+.dishv .thumb{width:46px;height:46px}
+.stay{border:2px solid var(--gold);border-radius:8px;padding:10px 12px;margin-top:10px;background:var(--win)}
+.selplace{display:flex;align-items:center;gap:8px;border:2px solid var(--gold);border-radius:8px;padding:10px 12px;background:var(--win)}
+.costbox{border:2px solid var(--gold);border-radius:8px;padding:10px 12px;margin-top:12px;background:#1c0d17}
+.costbox .row{justify-content:space-between}
 </style>
 
+<style>
+.town{position:relative;overflow:hidden;aspect-ratio:192/108;margin-bottom:16px;padding:0;background:#5cc85a;border:4px solid var(--gold);border-radius:var(--r);box-shadow:inset 0 0 0 2px #8a4a32,0 0 0 2px #4a1426,3px 5px 0 2px rgba(110,20,50,.3)}
+.town>img{width:100%;height:100%;display:block}
+.trk{position:absolute;left:0;width:100%;height:0;animation:walk 26s linear infinite}
+.who{position:absolute;top:0;animation:face 26s linear infinite}
+.who img,.still img{width:100%;display:block;animation:bob .45s steps(1,end) infinite alternate}
+.still{position:absolute}
+.still.slow img{animation-duration:1.6s}
+@keyframes walk{0%{transform:translateX(-14%)}50%{transform:translateX(100%)}100%{transform:translateX(-14%)}}
+@keyframes face{0%,49.9%{transform:scaleX(1)}50%,100%{transform:scaleX(-1)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-8%)}}
+.trk.t2,.trk.t2 .who{animation-duration:32s;animation-delay:-16s}
+.trk.t3,.trk.t3 .who{animation-duration:44s;animation-delay:-8s}
+</style>
 <div id="app">
-  <header class="top"><h1>🗾 日本旅行図鑑</h1></header>
+  <header class="top"><h1>日本旅行図鑑</h1></header>
   <main id="main"><p class="empty">よみこみ中…</p></main>
 </div>
 
 <nav class="bottom" id="nav">
-  <a href="#home" data-k="home"><b>🏠</b>ホーム</a>
-  <a href="#trips" data-k="trips"><b>🧳</b>旅行</a>
-  <a href="#quick" class="fab" data-k="quick"><b>📸</b>サクッと</a>
-  <a href="#places" data-k="places"><b>📍</b>場所</a>
-  <a href="#backup" data-k="backup"><b>💾</b>保存</a>
+  <a href="#home" data-k="home"><b><img class="pix" data-ico="home" alt=""></b>ホーム</a>
+  <a href="#trips" data-k="trips"><b><img class="pix" data-ico="bag" alt=""></b>旅行</a>
+  <a href="#quick" class="fab" data-k="quick"><b><img class="pix" data-ico="camera" alt=""></b>サクッと</a>
+  <a href="#places" data-k="places"><b><img class="pix" data-ico="pin" alt=""></b>場所</a>
+  <a href="#backup" data-k="backup"><b><img class="pix" data-ico="save" alt=""></b>保存</a>
 </nav>
 <div class="toast" id="toast"></div>
 
 <script>
 {
+/* ========== ドット絵アイコン ========== */
+const ICO = {"home": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoklEQVR4XmNgoCXQkpL7D8L47GDBJQnSWMcnBZZuYmD4f+3ZI0ZsapmwCcI0GwgIgTHIIFwuwTAAWTMM4DMExQBsmgkZAjcAn2Z8hoANIEYzLkPgIQsy5OSlTUSlCnM9PwZYrGAE4pw7CmCMDqbnZYExOsAajaQAjISUovKAFP2IQCRJFzTgQTQjKPBUZxmQqh8MbqddgMQCoQyDC+DKHyQBAJO3OhgIfVUGAAAAAElFTkSuQmCC", "bag": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlklEQVR4XmNgGGjAiMsBWlJy/5Hlrj17hFUtCzYDQJoTHGRQpBYcYPiPzRAUA9BtXXDgCdgQmGEweWSD4M4CSZ5skCcqSM0bHsINYULXwWPBi9MQbHIYBnw58RmnAdjksAYiCPAwVKMY9IWhFavBOA3ApQEdDHwYoKQuUFQ6BMQwHNiwBKt/YXK4UiUYoCcmZIBPbuAAAOV7NtNOUxg4AAAAAElFTkSuQmCC", "camera": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsUlEQVR4XmNgGGjAiM0BWlJy/5HFrz17hFUdCLAgK4RpdAiIQTV3wxKcBsJNBmnG0IgDHNiwBO4qsAtgmuPi0GxGAwIFJRARkAs3LPkP8hqKF5BBUpAHCn/euh0MHyb0QMQWLYHLYTUApDl13SU0A/XAhqADJgwRJFBgzo9PGgzwGjDh5EeCBmD1AsipSUF6GGGADeAMRGz+xWkAOKWhJRZ8ADkdoCRR9CSMC+BL2vQHABe9QAbWxBLIAAAAAElFTkSuQmCC", "pin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAjElEQVR4XmNgGGjAiM0BWlJy/9HFrz17hFUtC7pCkOZ1cjoY5gYxMPzHZggTskpcmkEAZCg2l8ENQNesfnwrGCMDbIaguIAcgBEGMHDT0pso8+AuAAVQ0KMreDWB5NEDEsUL+AzBphkEMMIAmyG4NOMFoFi5YeH1H1vUIQO8sTDJyICogMQJCNk+OAAAxpM7wgejSe8AAAAASUVORK5CYII=", "save": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdUlEQVR4XmNgGGjACHOAlpTcf2Idc+3ZI7g+FpAmkGaFuF3E6mdgWOT2H2YI2ABksLLkB06Dwns4MOSYcKomElBsAIYXsDkTH8AwAAQUPi3C0POALw6rOTi9EBcXA8aEAPXDAARAzm3aALUbh9NhgOKUOAwAAGzqG0NPZpJmAAAAAElFTkSuQmCC", "pencil": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAiElEQVR4XmNgoCfQkpL7D8Jk2QnS+H/WDjBGNoSJGNNAGq42zIIrBbFhhhA0AKx5hw6KPdoNaQzXnj1iJGg52NmXvBAYzfkggNMUrDZ7XMGwGasXiNUMAhgGkKIZwwBSNaMYANI8r8EHNbSx+BkdYHjh5AkFsBpiNGN4IalhC0maMQBFaX3AAAAZt1mGFt3bNgAAAABJRU5ErkJggg==", "onsen": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdklEQVR4XmNgGFRAS0ruP7KDCPFBgAmmAaR4nZwOXBMhPgoAKb5h4fUfZiMhPlZASBO6PPUNIdcFjMiBSEqSuPbsEVgvmADZnrruEin6GWYH6YENgUcjuQBsAMgkkInEApjtKAmJWEOQNcPDAF/yRQewwBs8AABQuGqJT8IpkwAAAABJRU5ErkJggg==", "hotel": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAb0lEQVR4XmNgGGjAiOwALSm5/8Q46NqzR3B9LDANIM3r5HSI0c8QxMDwH2YI3AAQkN7SRpQBDHp+cHVM6Drm3FEAYxDAxUYGKC4AgRSVB3B5XGxkMOoCBvxhMD0vC4zRY4ToWEAGyDGCDChOygMPAMPXRaMiYxcYAAAAAElFTkSuQmCC", "food": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlUlEQVR4XmNgGDJAS0ruPzbHMhHjA5DmBAcZnIbgBSDNXVFW/3G5gBFZNzZFIJsXHHiCYsm1Z4/g+uAMkOarO3SI8RGDtscVuCFgA0Ca18kRpxkGgh5BDEEJRPXjW+EKiGGDAIoXiHUFzHaQAXAXgJwDkiAEkDWjuAAGYDFRxyeFYlbTp2dgPnIMYDUA3SAYQNc4jAAA/j1ApYpzfO4AAAAASUVORK5CYII=", "cafe": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoUlEQVR4XmNgGHRAS0ruP8xRyGxcgAlZAqTBISAGTCOzcepG15yVVQXWCMIwNiHNKC44sGEJA8gFIABjwwzEZRAjSAKk6OSlTXgtM9fzA8tfe/YIrAcGWJA50/OysBqSOWkaA8wCcz2//8iGoBgAUogLgFyAzZUoYYAP4PIi3D/4wgHmf2xhAA/Eeet24HUBCCQFeWAEIooLCJmAHgPDBAAAHEZGjfsNs0sAAAAASUVORK5CYII=", "car": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAjklEQVR4XmNgGPKAEZsPtKTk/qOLX3v2CKtaFnSFIM0KcbswzV3k9h+bISgGwDS7BkiADdi94QWCzbCLAWQISBzZILizcNqMBTxY5AY3hAkkT4pmEAB5ERZOYANgYGtUEcFUga4GxQDvZX0EDUBXgxIGBHUjAVhAYkQjDCCHNHq6wJUmwArRFcMAPrkhDgBbIznLA3lrzgAAAABJRU5ErkJggg==", "gift": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAf0lEQVR4XmNgGJ5AS0ruP8xnyGxsgAVdEKRhnZwOQxADA9gQGPvas0eM2AyAC6LbBNIIAkGPrmDoQzYMbABI89WGWSgKb86bBOarJ+VhGKDdkAY3hAmrx0gA8DCA2YgOcInDANwAdKfi8wJDQxrcAIq9QLEBOKMRH8CVJoYoAAAo7SlZTg5rkQAAAABJRU5ErkJggg==", "fish": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdElEQVR4XmNgGAWM2IJAS0ruP7r4tWeP4GpB8jA+igEwjanrLmGYOztIDy4GkgfxQYawwERBmrFphAFcckwgBTDNyLbgAzDbQWrABhCyBR2AXIMRTiCB/hMfwBgbgMnB1MEMIDkQQQGHMxaQAxRfNI4CVAAAIzNb6xGevtAAAAAASUVORK5CYII=", "sight": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdElEQVR4XmNgGN5AS0ruPwiT5UuQRhgg2RBkzSQbAtLcf+IDXCMMgMSwuYQR2X8gBanrLsGFCsz5GSac/IgSBLOD9BiuPXsE1wdnoGvGB5ANYQIpJEUzCIBcCfMOI4ihOsuArJi6nXYB4gWSowkKkMNiJAMA5nZZYAsnN0IAAAAASUVORK5CYII=", "torii": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeElEQVR4XmNgGPKAEeQDLSm5/6T65NqzR2C9LCDN6+R0SNXPEMTA8B9kCBOICHp0heHCh3dEGQJSB1IPcwHYGcjeALkGpAAdIIvDNIMAPAxI8QZVXcAEcyqys0AAxIdhZO+gq4MbQC7AMABXbBAbSzgTFTmJbYgAAGZbST018mhDAAAAAElFTkSuQmCC", "bucket": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAbUlEQVR4XmNgGF5AS0ruP8xHuNg4AUgDCIBoXGyCwUWOIYzYnEwMuPbsEVgvC4gA2ZzgIEOMPjhYcIDhP8gQsAEgYOdgQKIBT8DqUbxArCsWHHiC6gVSXQEyAAbgLiA2LJBtR/ECsbEBC/1hBABR10+nHKRpmwAAAABJRU5ErkJggg==", "view": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAi0lEQVR4XmNgGN5AS0ruP0k+RNYAYn+eZfsfXQzdQCaYAEjhyQZ5nLYSkgcDZFtBbGSM7hoYYER3EszJV3fowKW0Pa6A2deePcJQD/YCemAhawYBdD6yeiZkv4HY6IphACQO8xJyWDGCBFPXXUL3CVFgdpAeAxPIXyAGqQCkB6QXHiikJhpsATpEAQAmQUzYSEFB5AAAAABJRU5ErkJggg==", "star": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdUlEQVR4XmNgGN5AS0ruP9k+BGn+f8nrPyFDGEE2YFN0dYcO3HJtjysYDrn27BFYLyNIM7JiYgHIUJAhTCACmw34AEwz2AUwhTBv4HMNzCKY80GACWYAsiAM4PM7DKC4AGY7sk3oLkN2PgYAKcYVbfjkRjoAAMICPhtZeA/YAAAAAElFTkSuQmCC", "bed": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcUlEQVR4XmNgGAVwoCUl95+c4GACaQJpTnCQAdOkGsSCbOvVpw/BXG1pebyuufbsESNMH4oBMHC1YRZe32g3pP2HGYJqwOydeDXCAMi7Cw4wgA1BMaD7QBNRBiADFAMWHHhClAEgF2AAUkKfFLUjAQAADpUiMAvRwlQAAAAASUVORK5CYII=", "dish": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVR4XmNgGAWM2IJAS0ruP7L4tWePsKoDARZ0A0CaTzbIowibNzD8x2UIE7JKmOan83jBGAZABqK7CgbgTsNmMzIAGRj06ApYCMM1IM2kAKyuIdYQdM0ooYvLn8TGyCggEwAA0O12DukD3VIAAAAASUVORK5CYII=", "egg": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaUlEQVR4XmNgGAWMuIJAS0ruP7LctWePsKrFEIRpvPr0IYrZ2tLyYD4ug8AApJkQQHcZ3AUgCRRbL3uj+k53K5wPcg3MJUxYwwBdMwhgE2NgwGEAkm1wgE0MHVAUBjCAHkjoAG8sjFAAAEbeYU2l2JHpAAAAAElFTkSuQmCC", "bell": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAbElEQVR4XmNgGN5AS0ruPyEfsmBTANN4dYcOg7YHA9iQa88eMWJTiyEI0gzSiA60Pa5gNYQJWSEuzSAAMhSbl1AMIAfADcBnOwxgcwXYAGI04zIEHojo/oMFJCjw0AGuGEEBIAOJSQejgIEBABuYK/md0PNIAAAAAElFTkSuQmCC", "photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdklEQVR4XmNgGPKAEeYDLSm5/8T65tqzR3B9YAZI88lLm4jVz2Cu5wc3hAVZ15w7CjgNKeCKYpjwbRlDisoDFDVMOHWgAZBmbACrAQfexBFrLqYBMM3IhuAzECUM0BViMyRFpQnFdSgGLLFAlSQGUJwORgEDAwDbkifwbmJ89AAAAABJRU5ErkJggg==", "money": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcElEQVR4XmNgGPKAEd0HWlJy//H56tqzRyh6WJAVgzRf3aGDTz+DtgfDf2RD4KbBNH858RmvATwWvAzaHlfgLkFxAQyAFGED2AzHagAIoCvGZShOA3BpQAdYDSAUDsgAJUqIiwVEAIIAxelgFDAwAAA0LylE0x8MFgAAAABJRU5ErkJggg=="};
+const ico = (k, c = 'ico') => ICO[k] ? `<img class="${c} pix" src="${ICO[k]}" alt="">` : '';
 /* ========== 基本データ ========== */
 const DB_NAME = 'nihon-ryokou-zukan';
 const DB_VER = 1;
 const PREFS = ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
 const CATS = [
-  ['onsenyado','♨️','温泉宿'],['hotel','🏨','ホテル'],['food','🍜','飲食店'],['cafe','☕','カフェ'],
-  ['michinoeki','🚗','道の駅'],['omiyage','🎁','お土産屋'],['market','🐟','市場'],['sight','🏞️','観光地'],
-  ['jinja','⛩️','神社・寺'],['higaeri','🛁','日帰り温泉'],['view','🌄','展望台'],['other','📌','その他']
+  ['onsenyado','onsen','温泉宿'],['hotel','hotel','ホテル'],['food','food','飲食店'],['cafe','cafe','カフェ'],
+  ['michinoeki','car','道の駅'],['omiyage','gift','お土産屋'],['market','fish','市場'],['sight','sight','観光地'],
+  ['jinja','torii','神社・寺'],['higaeri','bucket','日帰り温泉'],['view','view','展望台'],['other','star','その他']
 ];
-const CAT = Object.fromEntries(CATS.map(c => [c[0], {e:c[1], n:c[2]}]));
+const CAT = Object.fromEntries(CATS.map(c => [c[0], {e:ico(c[1]), n:c[2]}]));
 const AGAIN = [['yes','また行きたい！'],['maybe','機会があれば'],['no','もういいかな']];
 const AGAIN_N = Object.fromEntries(AGAIN);
 
@@ -232,6 +283,21 @@ async function savePhotos(owner, pending){
   }
 }
 async function deletePhotos(owner){ for (const p of await photosOf(owner)) await del('photos', p.id); }
+/* 訪問の写真：ふつうの写真は visit:ID、料理・宿の写真は visit:ID:dish:料理ID / visit:ID:meal など */
+const sortPh = l => l.sort((a,b) => (a.order ?? 0) - (b.order ?? 0) || a.createdAt.localeCompare(b.createdAt));
+async function visitSubPhotos(id){
+  return sortPh(await req(store('photos').index('owner').getAll(IDBKeyRange.bound(`visit:${id}:`, `visit:${id}:\uffff`))));
+}
+async function deleteVisitPhotos(id){
+  for (const p of [...await photosOf('visit:' + id), ...await visitSubPhotos(id)]) await del('photos', p.id);
+}
+async function visitThumb(id){
+  const p = (await photosOf('visit:' + id))[0] || (await visitSubPhotos(id))[0];
+  return p ? blobURL(p.thumb || p.blob) : null;
+}
+const isStay = c => c === 'onsenyado' || c === 'hotel';
+const STAY_R = [['room','bed','部屋・内装'],['dinner','dish','夕食'],['breakfast','egg','朝食'],['bath','onsen','温泉・お風呂'],['service','bell','サービス']];
+const SITES = ['楽天トラベル','じゃらん','一休','Yahoo!トラベル','Booking.com','公式サイト','電話'];
 
 /* ========== 楽天トラベル 宿検索 ========== */
 const RK_URL = 'https://openapi.rakuten.co.jp/engine/api/Travel/KeywordHotelSearch/20260731';
@@ -292,14 +358,14 @@ function hotelInfo(h){
 async function pickHotel(keyword){
   const k = await getMeta('rakuten');
   if (!k?.appId || !k?.accessKey) {
-    if (await ask('楽天トラベル検索の設定がまだだよ。\n「💾保存」画面の下で、アプリIDとアクセスキーを入れてね。', '設定を開く')) go('#backup');
+    if (await ask('楽天トラベル検索の設定がまだだよ。\n「保存」画面の下で、アプリIDとアクセスキーを入れてね。', '設定を開く')) go('#backup');
     return null;
   }
   return new Promise(resolve => {
     const m = document.createElement('div');
     m.className = 'modal';
     m.innerHTML = `<div class="box" style="max-height:86vh;overflow:auto">
-      <div class="row" style="margin-bottom:10px"><b class="grow">🏨 楽天トラベルで宿を探す</b><button class="btn ghost small" data-close>とじる</button></div>
+      <div class="row" style="margin-bottom:10px"><b class="grow">${ico('hotel')} 楽天トラベルで宿を探す</b><button class="btn ghost small" data-close>とじる</button></div>
       <form class="row" data-f><input type="search" value="${esc(keyword)}" placeholder="宿の名前" class="grow"><button class="btn small">検索</button></form>
       <div data-out class="list" style="margin-top:10px"></div>
       <p class="sub" style="margin:8px 0 0">情報提供：楽天ウェブサービス</p></div>`;
@@ -314,7 +380,7 @@ async function pickHotel(keyword){
       try {
         hits = await searchHotels(q);
         out.innerHTML = hits.length ? hits.map((h, i) => `<button type="button" class="item" data-i="${i}" style="width:100%;text-align:left;border:0">
-          ${h.thumb ? `<img class="thumb" src="${esc(h.thumb)}" alt="">` : '<div class="thumb">🏨</div>'}
+          ${h.thumb ? `<img class="thumb" src="${esc(h.thumb)}" alt="">` : `<div class="thumb">${ico('hotel')}</div>`}
           <div class="grow"><b>${esc(h.name)}</b><div class="sub">${esc(h.address)}</div>
           <div class="sub">${h.review ? '★' + esc(h.review) : ''} ${h.minCharge ? '最安 ' + yen(h.minCharge) + '〜' : ''}</div></div></button>`).join('')
           : '<div class="empty">見つからなかったよ。名前を短くしてみてね（例：「〇〇旅館」→「〇〇」）</div>';
@@ -331,7 +397,7 @@ async function pickHotel(keyword){
   });
 }
 function hotelSummary(h, removable){
-  return `<div class="selplace" style="background:#fff8dc;margin-top:8px"><span style="font-size:24px">🏨</span>
+  return `<div class="selplace" style="--win:#4a3f16;margin-top:8px">${ico('hotel', 'ico big')}
     <div class="grow"><b>楽天トラベルの情報を入れるよ</b><div class="sub">${esc(h.address)}${h.tel ? '・' + esc(h.tel) : ''}</div></div>
     ${removable ? '<button type="button" class="btn ghost small" id="rkClr">やめる</button>' : ''}</div>`;
 }
@@ -344,8 +410,8 @@ function photoPicker(holder, existing){
     const ex = existing.filter(p => !st.removed.has(p.id));
     holder.innerHTML = `
       <div class="row wrap" style="margin-bottom:8px">
-        <label class="btn mint small">📷 撮影<input type="file" accept="image/*" capture="environment" hidden data-in></label>
-        <label class="btn ghost small">🖼️ アルバムから<input type="file" accept="image/*" multiple hidden data-in></label>
+        <label class="btn mint small">${ico('camera')} 撮影<input type="file" accept="image/*" capture="environment" hidden data-in></label>
+        <label class="btn ghost small">${ico('photo')} アルバムから<input type="file" accept="image/*" multiple hidden data-in></label>
         ${st.busy ? `<span class="sub">写真を準備中…あと${st.busy}枚</span>` : ''}
       </div>
       <div class="photos">
@@ -380,7 +446,7 @@ async function applyPhotoChanges(owner, st){
 /* ========== 部品 ========== */
 const prefOptions = v => `<option value="">（えらぶ）</option>` + PREFS.map(p => `<option ${p===v?'selected':''}>${p}</option>`).join('');
 function chipsHTML(name, list, val){
-  return `<div class="chips" data-chips="${name}">${list.map(([k, label]) => `<button type="button" class="chip ${k===val?'on':''}" data-v="${k}">${esc(label)}</button>`).join('')}</div>`;
+  return `<div class="chips" data-chips="${name}">${list.map(([k, label]) => `<button type="button" class="chip ${k===val?'on':''}" data-v="${k}">${label}</button>`).join('')}</div>`;
 }
 function starsHTML(name, val){
   return `<div class="stars" data-stars="${name}" data-val="${val||0}">${[1,2,3,4,5].map(i => `<button type="button" class="${i<=(val||0)?'on':''}" data-v="${i}" aria-label="${i}">★</button>`).join('')}</div>`;
@@ -404,8 +470,8 @@ const chipVal = (root, n) => root.querySelector(`[data-chips="${n}"] .chip.on`)?
 const starVal = (root, n) => +root.querySelector(`[data-stars="${n}"]`).dataset.val || 0;
 const numOrEmpty = v => v === '' ? '' : Number(v);
 
-function setHeader(title, back){
-  $('header.top').innerHTML = (back ? `<button class="back" aria-label="もどる" id="backBtn">←</button>` : '') + `<h1>${esc(title)}</h1>`;
+function setHeader(title, back, icon){
+  $('header.top').innerHTML = (back ? `<button class="back" aria-label="もどる" id="backBtn">←</button>` : '') + `<h1>${icon ? ico(icon) + ' ' : ''}${esc(title)}</h1>`;
   if (back) $('#backBtn').onclick = () => history.length > 1 ? history.back() : go('#home');
 }
 function go(h){ if (location.hash === h) render(); else location.hash = h; }
@@ -419,9 +485,49 @@ async function maybePersist(){
   try { if (navigator.storage?.persist && !(await navigator.storage.persisted())) await navigator.storage.persist(); } catch {}
 }
 
+async function subGroups(vid){
+  const g = {};
+  for (const ph of await visitSubPhotos(vid)) (g[ph.owner.slice(`visit:${vid}:`.length)] ||= []).push(ph);
+  return g;
+}
+/* 宿泊記録の表示（場所画面・旅行画面で共通） */
+const phGrid = list => list?.length ? `<div class="photos" style="margin-top:6px">${list.map(ph => `<a class="ph" href="${blobURL(ph.blob)}" target="_blank"><img src="${blobURL(ph.thumb||ph.blob)}" alt=""></a>`).join('')}</div>` : '';
+const stayHTML = (s, g) => {
+  if (!s) return '';
+  const per = s.price !== '' && s.price != null && s.people ? `（1人 ${yen(Math.round(s.price / s.people))}${s.nights > 1 ? `・1泊1人 ${yen(Math.round(s.price / s.people / s.nights))}` : ''}）` : '';
+  return `<div class="stay">
+    <b>${ico('bed')} 宿泊</b> <span class="sub">${[s.nights !== '' ? s.nights + '泊' : '', s.people ? s.people + '人' : ''].filter(Boolean).join('・')}</span>
+    ${s.price !== '' && s.price != null ? `<div>${yen(s.price)}<span class="sub">${per}</span></div>` : ''}
+    <div class="sub">${[s.site && '予約：' + esc(s.site), s.room && '部屋：' + esc(s.room), s.plan && esc(s.plan)].filter(Boolean).join('　')}</div>
+    <div class="row wrap" style="gap:4px 10px;margin:4px 0">${STAY_R.filter(([k]) => s.r?.[k]).map(([k, e, n]) => `<span class="sub">${ico(e)}${n} ${stars(s.r[k])}</span>`).join('')}</div>
+    ${s.dinner ? `<div class="pre"><b>夕食</b> ${esc(s.dinner)}</div>` : ''}
+    ${s.breakfast ? `<div class="pre"><b>朝食</b> ${esc(s.breakfast)}</div>` : ''}
+    ${phGrid(g.meal)}
+    ${s.bath ? `<div class="pre" style="margin-top:6px"><b>お風呂</b> ${esc(s.bath)}</div>` : ''}
+    ${phGrid(g.bath)}
+    ${g.room?.length ? `<div class="sub" style="margin-top:6px">部屋・館内</div>${phGrid(g.room)}` : ''}
+  </div>`;
+};
+
+/* 記録した費用 */
+const num = x => (x === '' || x == null || isNaN(x)) ? 0 : Number(x);
+const visitCost = v => num(v.stay?.price) + (v.price !== '' && v.price != null ? num(v.price) : (v.dishes || []).reduce((a, d) => a + num(d.price), 0));
+async function tripCosts(id){
+  const vs = await byIdx('visits', 'tripId', id);
+  const places = Object.fromEntries((await all('places')).map(p => [p.id, p]));
+  let stay = 0, other = 0;
+  for (const v of vs) { if (isStay(places[v.placeId]?.category) || v.stay) stay += visitCost(v); else other += visitCost(v); }
+  return {stay, other, total: stay + other};
+}
 /* ========== 画面：ホーム ========== */
+function heroLine(n, cur){
+  if (cur) return `いまは「${cur.title || 'たび'}」の とちゅう！ きろくを のこそう。`;
+  if (!n) return 'さあ、はじめての たびに でかけよう！';
+  const lines = ['きょうは どこへ いこうか？', 'つぎの たびの けいかくを たてよう！', `これまでに ${n}かい たびに でた！`, 'おいしい ものの きろくも わすれずに。'];
+  return lines[new Date().getDate() % lines.length];
+}
 async function viewHome(){
-  setHeader('🗾 日本旅行図鑑');
+  setHeader('日本旅行図鑑');
   const [trips, places, visits, photos] = await Promise.all([all('trips'), all('places'), all('visits'), req(store('photos').count())]);
   const prefs = new Set([...trips.map(t => t.pref), ...places.map(p => p.pref)].filter(Boolean));
   const cur = await currentTrip();
@@ -429,51 +535,54 @@ async function viewHome(){
   const needBk = (trips.length || visits.length) && (!lastBk || daysBetween(lastBk.slice(0,10), todayStr()) >= 14);
   const recent = visits.sort((a,b) => (b.visitedAt||'').localeCompare(a.visitedAt||'')).slice(0, 5);
   const pmap = Object.fromEntries(places.map(p => [p.id, p]));
-  const thumbs = await Promise.all(recent.map(v => firstThumb('visit:' + v.id)));
+  const thumbs = await Promise.all(recent.map(v => visitThumb(v.id)));
   return `
-  <section class="hero">
-    <div>
-      <h2>わたしの<br>旅の図鑑</h2>
-      <div class="stats">
-        <div><b>${trips.length}</b>旅行</div>
-        <div><b>${prefs.size}</b>都道府県</div>
-        <div><b>${places.length}</b>場所</div>
-        <div><b>${photos}</b>写真</div>
-      </div>
-    </div>
-    <svg viewBox="0 0 120 110" aria-hidden="true">
-      <circle cx="88" cy="26" r="16" fill="#ff7b8f"/>
-      <path d="M8 100 L52 34 Q60 26 68 34 L112 100 Z" fill="#8fb8e8"/>
-      <path d="M40 52 L52 34 Q60 26 68 34 L80 52 L72 48 L66 54 L60 47 L54 54 L48 48 Z" fill="#fff"/>
-      <ellipse cx="26" cy="30" rx="16" ry="7" fill="#fff"/><ellipse cx="36" cy="26" rx="10" ry="7" fill="#fff"/>
-      <path d="M0 100 Q30 92 60 100 T120 100 V110 H0Z" fill="#9adcc6"/>
-    </svg>
+  <section class="town" aria-label="街のようす">
+    <img src="town.png" class="pix" alt="">
+    <div class="trk t1" style="top:48%"><span class="who" style="left:0;width:5.7%"><img src="s-girl.png" class="pix" alt=""></span><span class="who" style="left:6.4%;width:8.3%;margin-top:2.2%"><img src="s-dog.png" class="pix" alt=""></span></div>
+    <div class="trk t2" style="top:49%"><span class="who" style="left:0;width:5.7%"><img src="s-boy.png" class="pix" alt=""></span></div>
+    <div class="trk t3" style="top:48%"><span class="who" style="left:0;width:6.3%"><img src="s-grandpa.png" class="pix" alt=""></span></div>
+    <span class="still slow" style="left:41.5%;top:73%;width:6.3%"><img src="s-cat.png" class="pix" alt=""></span>
+    <span class="still" style="left:10.5%;top:83%;width:4.7%"><img src="s-bird.png" class="pix" alt=""></span>
   </section>
-  ${needBk ? `<a href="#backup" class="note" style="display:block;text-decoration:none;margin-bottom:12px">💾 ${lastBk ? '前回のバックアップから2週間たったよ' : 'まだバックアップしてないよ'}。写真を守るために書き出しておこう →</a>` : ''}
-  ${cur ? `<a class="card" href="#trip-${esc(cur.id)}" style="display:block;text-decoration:none;background:var(--mint2)">
-      <div class="sub">いま旅行中 ✈️</div><h3>${esc(cur.title)}</h3>
+  <section class="hero">
+    <img src="chara.png" alt="" class="pix">
+    <div>
+      <h2>日本旅行図鑑</h2>
+      <p class="say">${esc(heroLine(trips.length, cur))}</p>
+    </div>
+    <div class="stats">
+      <div><b>${trips.length}</b>たび</div>
+      <div><b>${prefs.size}</b>とどうふけん</div>
+      <div><b>${places.length}</b>ばしょ</div>
+      <div><b>${photos}</b>しゃしん</div>
+    </div>
+  </section>
+  ${needBk ? `<a href="#backup" class="note" style="display:block;text-decoration:none;margin-bottom:12px">${ico('save')} ${lastBk ? '前回のバックアップから2週間たったよ' : 'まだバックアップしてないよ'}。写真を守るために書き出しておこう →</a>` : ''}
+  ${cur ? `<a class="card mint" href="#trip-${esc(cur.id)}" style="display:block;text-decoration:none">
+      <div class="sub">${ico('bag')} いま旅行中</div><h3>${esc(cur.title)}</h3>
       <div class="sub">${fmtDate(cur.startDate)}〜${fmtDate(cur.endDate)}・サクッと登録はこの旅行に入るよ</div></a>` : ''}
   <div class="menu">
-    <a href="#trip-edit-new"><span>✏️</span>旅行を記録する</a>
-    <a href="#trips"><span>🧳</span>旅行の履歴</a>
-    <a href="#places"><span>📍</span>場所・お店</a>
-    <a href="#quick"><span>📸</span>サクッと登録</a>
+    <a href="#trip-edit-new"><span>${ico('pencil', 'ico big')}</span>旅行を記録する</a>
+    <a href="#trips"><span>${ico('bag', 'ico big')}</span>旅行の履歴</a>
+    <a href="#places"><span>${ico('pin', 'ico big')}</span>場所・お店</a>
+    <a href="#quick"><span>${ico('camera', 'ico big')}</span>サクッと登録</a>
   </div>
   <div class="sec">最近の立ち寄り</div>
   <div class="list">
   ${recent.length ? recent.map((v, i) => {
     const p = pmap[v.placeId] || {};
     return `<a class="item" href="#place-${esc(v.placeId)}">
-      ${thumbs[i] ? `<img class="thumb" src="${thumbs[i]}" alt="">` : `<div class="thumb">${CAT[p.category]?.e || '📌'}</div>`}
+      ${thumbs[i] ? `<img class="thumb" src="${thumbs[i]}" alt="">` : `<div class="thumb">${CAT[p.category]?.e || ico('star')}</div>`}
       <div class="grow"><b>${esc(p.name || '（名前なし）')}</b>${v.draft ? ' <span class="badge gray">あとで整理</span>' : ''}
       <div class="sub">${fmtDT(v.visitedAt)} ${stars(v.rating)}</div></div></a>`;
-  }).join('') : `<div class="empty">まだ記録がないよ。<br>旅先で「📸サクッと」から登録してみよう！</div>`}
+  }).join('') : `<div class="empty">まだ記録がないよ。<br>旅先で「サクッと」から登録してみよう！</div>`}
   </div>`;
 }
 
 /* ========== 画面：旅行一覧 ========== */
 async function viewTrips(){
-  setHeader('🧳 旅行の履歴');
+  setHeader('旅行の履歴', false, 'bag');
   const trips = (await all('trips')).sort((a,b) => (b.startDate||'').localeCompare(a.startDate||''));
   const thumbs = await Promise.all(trips.map(t => firstThumb('trip:' + t.id)));
   const byYear = {};
@@ -483,7 +592,7 @@ async function viewTrips(){
     <div class="sec">${esc(y)}${y.length===4?'年':''}（${list.length}回）</div>
     <div class="list">${list.map(([t, th]) => `
       <a class="item" href="#trip-${esc(t.id)}">
-        ${th ? `<img class="thumb" src="${th}" alt="">` : `<div class="thumb">🧳</div>`}
+        ${th ? `<img class="thumb" src="${th}" alt="">` : `<div class="thumb">${ico('bag')}</div>`}
         <div class="grow"><b>${esc(t.title || '（無題の旅行）')}</b>
         <div class="sub">${fmtDate(t.startDate)} ${tripLen(t)} ${esc(t.pref||'')}</div>
         <div>${stars(t.favorite)} ${t.again ? `<span class="badge ${t.again==='yes'?'pink':'gray'}">${AGAIN_N[t.again]}</span>` : ''}</div></div>
@@ -497,10 +606,13 @@ async function viewTrip(id){
   if (!t) { setHeader('旅行', true); return `<div class="empty">見つからなかったよ</div>`; }
   setHeader(t.title || '旅行', true);
   const photos = await photosOf('trip:' + id);
-  const visits = (await byIdx('visits', 'tripId', id)).sort((a,b) => (a.visitedAt||'').localeCompare(b.visitedAt||''));
+  let visits = (await byIdx('visits', 'tripId', id)).sort((a,b) => (a.visitedAt||'').localeCompare(b.visitedAt||''));
   const places = Object.fromEntries((await all('places')).map(p => [p.id, p]));
-  const vthumbs = await Promise.all(visits.map(v => firstThumb('visit:' + v.id)));
-  const visitCost = visits.reduce((s, v) => s + (Number(v.price) || 0), 0);
+  const stays = visits.filter(v => isStay(places[v.placeId]?.category) || v.stay);
+  const stayGroups = await Promise.all(stays.map(v => subGroups(v.id)));
+  visits = visits.filter(v => !stays.includes(v));
+  const vthumbs = await Promise.all(visits.map(v => visitThumb(v.id)));
+  const tc = await tripCosts(id);
   const byDay = {};
   visits.forEach((v, i) => { (byDay[(v.visitedAt || '').slice(0,10) || '日付なし'] ||= []).push([v, vthumbs[i]]); });
   return `
@@ -513,28 +625,48 @@ async function viewTrip(id){
       ${t.pref || t.city ? `<dt>行き先</dt><dd>${esc(t.pref||'')} ${esc(t.city||'')}</dd>` : ''}
       ${t.people ? `<dt>人数</dt><dd>${esc(t.people)}人</dd>` : ''}
       ${t.totalCost !== '' && t.totalCost != null ? `<dt>総費用</dt><dd>${yen(t.totalCost)}${t.people ? `（1人 ${yen(Math.round(t.totalCost / t.people))}）` : ''}</dd>` : ''}
-      ${visitCost ? `<dt>立ち寄り合計</dt><dd>${yen(visitCost)}</dd>` : ''}
     </dl>
+    ${tc.total ? `<div class="costbox">
+      <div class="row"><span class="sub">${ico('hotel')} 宿代</span><span>${yen(tc.stay)}</span></div>
+      <div class="row"><span class="sub">${ico('pin')} 立ち寄り</span><span>${yen(tc.other)}</span></div>
+      <div class="row" style="border-top:2px dashed var(--line);margin-top:4px;padding-top:4px"><span>きろくの ごうけい</span><b>${yen(tc.total)}</b></div>
+      ${num(t.totalCost) !== tc.total ? `<button class="btn small block" id="applyCost" style="margin-top:8px">この合計を総費用にする</button>` : '<div class="sub" style="text-align:right">総費用と同じだよ</div>'}
+    </div>` : ''}
     ${t.impression ? `<div class="sec" style="margin-top:12px">感想</div><div class="pre">${esc(t.impression)}</div>` : ''}
     ${t.memories ? `<div class="sec">出来事・思い出</div><div class="pre">${esc(t.memories)}</div>` : ''}
   </div>
+  <div class="sec">${ico('hotel')} 泊まった宿</div>
+  ${stays.map((v, i) => { const p = places[v.placeId] || {}; return `
+    <div class="card">
+      <div class="row"><div class="grow"><a href="#place-${esc(v.placeId)}"><b>${CAT[p.category]?.e || ico('hotel')} ${esc(p.name || '（名前なし）')}</b></a>
+        <div class="sub">${fmtDT(v.visitedAt)} ${stars(v.rating)}</div></div>
+        <a class="btn ${v.stay ? 'ghost' : ''} small" href="#visit-edit-${esc(v.id)}">${v.stay ? '直す' : '評価を書く'}</a></div>
+      ${v.stay ? stayHTML(v.stay, stayGroups[i]) : '<p class="sub">温泉・料理・部屋の評価はまだだよ</p>'}
+    </div>`; }).join('')}
+  <a href="#stay-${esc(id)}" class="btn ${stays.length ? 'ghost' : ''} block" style="display:block;text-align:center;text-decoration:none;margin-bottom:6px">${ico('hotel')} ${stays.length ? 'ほかに泊まった宿を追加' : '泊まった宿の評価を書く'}</a>
   ${photos.length > 1 ? `<div class="sec">写真（${photos.length}枚）</div><div class="photos">${photos.map(p => `<a class="ph" href="${blobURL(p.blob)}" target="_blank"><img src="${blobURL(p.thumb||p.blob)}" alt=""></a>`).join('')}</div>` : ''}
   <div class="sec">立ち寄った場所（${visits.length}）</div>
   ${Object.entries(byDay).map(([d, list]) => `
     <div class="sub" style="margin:6px 4px">${d === '日付なし' ? d : fmtDate(d)}</div>
     <div class="list">${list.map(([v, th]) => { const p = places[v.placeId] || {}; return `
       <a class="item" href="#visit-edit-${esc(v.id)}">
-        ${th ? `<img class="thumb" src="${th}" alt="">` : `<div class="thumb">${CAT[p.category]?.e || '📌'}</div>`}
+        ${th ? `<img class="thumb" src="${th}" alt="">` : `<div class="thumb">${CAT[p.category]?.e || ico('star')}</div>`}
         <div class="grow"><b>${esc(p.name || '（名前なし）')}</b>${v.draft ? ' <span class="badge gray">あとで整理</span>' : ''}
         <div class="sub">${(v.visitedAt||'').slice(11,16)} ${stars(v.rating)} ${v.price!==''&&v.price!=null ? yen(v.price) : ''}</div>
-        ${v.items ? `<div class="sub">${esc(v.items)}</div>` : ''}</div></a>`; }).join('')}</div>`).join('') || `<div class="empty">まだないよ</div>`}
-  <a href="#quick-${esc(id)}" class="btn mint block" style="display:block;text-align:center;text-decoration:none;margin-top:6px">📸 この旅行にサクッと登録</a>
+        ${v.dishes?.length ? `<div class="sub">${ico('dish')} ${esc(v.dishes.map(d => d.name).filter(Boolean).join('・'))}</div>` : v.items ? `<div class="sub">${esc(v.items)}</div>` : ''}</div></a>`; }).join('')}</div>`).join('') || `<div class="empty">まだないよ</div>`}
+  <a href="#quick-${esc(id)}" class="btn mint block" style="display:block;text-align:center;text-decoration:none;margin-top:6px">${ico('camera')} この旅行にサクッと登録</a>
   <div class="row" style="margin-top:14px">
-    <a href="#trip-edit-${esc(id)}" class="btn ghost grow" style="text-align:center;text-decoration:none">✏️ 編集</a>
+    <a href="#trip-edit-${esc(id)}" class="btn ghost grow" style="text-align:center;text-decoration:none">${ico('pencil')} 編集</a>
     <button class="btn danger grow" id="delTrip">削除</button>
   </div>`;
 }
 async function afterTrip(id){
+  const ac = $('#applyCost');
+  if (ac) ac.onclick = async () => {
+    const t = await get('trips', id), tc = await tripCosts(id);
+    t.totalCost = tc.total; t.updatedAt = new Date().toISOString();
+    await put('trips', t); toast(`総費用を ${yen(tc.total)} にしたよ`); render();
+  };
   const b = $('#delTrip'); if (!b) return;
   b.onclick = async () => {
     if (!await ask('この旅行を削除する？\n旅行の写真も消えるよ。\n立ち寄った場所の記録は「旅行なし」として残すよ。', '削除する', true)) return;
@@ -549,7 +681,7 @@ async function afterTrip(id){
 async function viewTripEdit(id){
   const isNew = id === 'new';
   const t = isNew ? {startDate: todayStr(), endDate: todayStr()} : await get('trips', id);
-  setHeader(isNew ? '✏️ 旅行を記録' : '✏️ 旅行を編集', true);
+  setHeader(isNew ? '旅行を記録' : '旅行を編集', true, 'pencil');
   return `<form id="tf" class="card">
     <label class="f">旅行タイトル</label><input type="text" name="title" value="${esc(t.title)}" placeholder="例：箱根で温泉のんびり旅">
     <div class="row"><div class="grow"><label class="f">出発日</label><input type="date" name="startDate" value="${esc(t.startDate)}"></div>
@@ -558,6 +690,7 @@ async function viewTripEdit(id){
     <div class="grow"><label class="f">市町村</label><input type="text" name="city" value="${esc(t.city)}"></div></div>
     <div class="row"><div class="grow"><label class="f">人数</label><input type="number" inputmode="numeric" min="1" name="people" value="${esc(t.people)}"></div>
     <div class="grow"><label class="f">総費用（円）</label><input type="number" inputmode="numeric" min="0" name="totalCost" value="${esc(t.totalCost)}"></div></div>
+    ${isNew ? '' : `<button type="button" class="btn ghost small" id="calcCost" style="margin-top:8px">${ico('money')} 宿と立ち寄りの記録から計算して入れる</button>`}
     <label class="f">お気に入り度</label>${starsHTML('favorite', t.favorite)}
     <label class="f">また行きたい？</label>${chipsHTML('again', AGAIN, t.again)}
     <label class="f">写真</label><div id="pp"></div>
@@ -572,6 +705,8 @@ async function afterTripEdit(id){
   const owner = () => 'trip:' + tid;
   let tid = isNew ? uid() : id;
   const pp = photoPicker($('#pp'), isNew ? [] : await existingFor(owner()));
+  const cc = $('#calcCost');
+  if (cc) cc.onclick = async () => { const tc = await tripCosts(tid); f.totalCost.value = tc.total || ''; toast(`宿 ${yen(tc.stay)}＋立ち寄り ${yen(tc.other)}＝${yen(tc.total)}`); };
   f.onsubmit = async e => {
     e.preventDefault();
     if (pp.busy) return toast('写真の準備が終わるまで待ってね');
@@ -592,9 +727,9 @@ async function afterTripEdit(id){
 /* ========== 画面：場所一覧 ========== */
 let placeFilter = {q: '', cat: ''};
 async function viewPlaces(){
-  setHeader('📍 場所・お店');
+  setHeader('場所・お店', false, 'pin');
   return `<input type="search" id="pq" placeholder="名前・都道府県・メモで検索" value="${esc(placeFilter.q)}">
-  <div style="margin:10px 0">${chipsHTML('pcat', CATS.map(c => [c[0], c[1] + ' ' + c[2]]), placeFilter.cat)}</div>
+  <div style="margin:10px 0">${chipsHTML('pcat', CATS.map(c => [c[0], ico(c[1]) + c[2]]), placeFilter.cat)}</div>
   <div class="list" id="plist"></div>`;
 }
 async function afterPlaces(){
@@ -612,11 +747,11 @@ async function afterPlaces(){
     for (const p of list) if (!(p.id in thumbs)) {
       const vs = vby[p.id] || [];
       thumbs[p.id] = null;
-      for (const v of vs) { const u = await firstThumb('visit:' + v.id); if (u) { thumbs[p.id] = u; break; } }
+      for (const v of vs) { const u = await visitThumb(v.id); if (u) { thumbs[p.id] = u; break; } }
     }
     $('#plist').innerHTML = list.length ? list.map(p => { const vs = vby[p.id] || []; const again = vs.map(v=>v.again).filter(Boolean).pop(); return `
       <a class="item" href="#place-${esc(p.id)}">
-        ${thumbs[p.id] ? `<img class="thumb" src="${thumbs[p.id]}" alt="">` : `<div class="thumb">${CAT[p.category]?.e || '📌'}</div>`}
+        ${thumbs[p.id] ? `<img class="thumb" src="${thumbs[p.id]}" alt="">` : `<div class="thumb">${CAT[p.category]?.e || ico('star')}</div>`}
         <div class="grow"><b>${esc(p.name)}</b>
         <div class="sub">${CAT[p.category]?.n || ''} ${esc(p.pref || '')}</div>
         <div class="sub">訪問 ${vs.length}回${last(p) ? '・最後 ' + fmtDate(last(p)) : ''} ${again==='yes' ? '<span class="badge pink">また行きたい</span>' : ''}</div></div></a>`; }).join('')
@@ -631,12 +766,25 @@ async function afterPlaces(){
 async function viewPlace(id){
   const p = await get('places', id);
   if (!p) { setHeader('場所', true); return `<div class="empty">見つからなかったよ</div>`; }
-  setHeader(`${CAT[p.category]?.e || '📌'} ${p.name}`, true);
+  setHeader(p.name, true, CATS.find(c => c[0] === p.category)?.[1] || 'star');
   const visits = (await byIdx('visits', 'placeId', id)).sort((a,b) => (b.visitedAt||'').localeCompare(a.visitedAt||''));
   const trips = Object.fromEntries((await all('trips')).map(t => [t.id, t]));
   const vphotos = await Promise.all(visits.map(v => photosOf('visit:' + v.id)));
+  const vsub = await Promise.all(visits.map(v => subGroups(v.id)));
   const rated = visits.filter(v => v.rating);
   const avg = rated.length ? (rated.reduce((s,v) => s + v.rating, 0) / rated.length).toFixed(1) : '';
+  const stayAvg = STAY_R.map(([k, e, n]) => {
+    const r = visits.map(v => v.stay?.r?.[k]).filter(x => x > 0);
+    return r.length ? `<span class="badge pink">${ico(e)}${n} ★${(r.reduce((a,b) => a+b, 0) / r.length).toFixed(1)}</span>` : '';
+  }).join(' ');
+  const dishHTML = (v, g) => (v.dishes || []).map(d => {
+    const ph = g['dish:' + d.id] || [];
+    return `<div class="dishv">
+      ${ph[0] ? `<a href="${blobURL(ph[0].blob)}" target="_blank"><img class="thumb" src="${blobURL(ph[0].thumb||ph[0].blob)}" alt=""></a>` : `<div class="thumb" style="width:46px;height:46px">${ico('dish')}</div>`}
+      <div class="grow"><b>${esc(d.name || '（名前なし）')}</b> ${d.price !== '' ? `<span class="sub">${yen(d.price)}</span>` : ''} ${stars(d.rating)}
+      ${d.memo ? `<div class="sub">${esc(d.memo)}</div>` : ''}${ph.length > 1 ? `<div class="sub">写真 ${ph.length}枚</div>` : ''}</div></div>
+      ${ph.length > 1 ? phGrid(ph.slice(1)) : ''}`;
+  }).join('');
   const map = p.lat != null && p.lat !== '' ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` :
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([p.name, p.pref, p.address].filter(Boolean).join(' '))}`;
   return `
@@ -644,14 +792,15 @@ async function viewPlace(id){
     <div class="row wrap"><span class="badge">${CAT[p.category]?.n || 'その他'}</span><span class="sub">${esc(p.pref || '')}${p.address && !p.info ? ' ' + esc(p.address.startsWith(p.pref || '\u0000') ? p.address.slice(p.pref.length) : p.address) : ''}</span></div>
     <h2 style="font-size:22px;margin:6px 0">${esc(p.name)}</h2>
     <div class="sub">訪問 ${visits.length}回 ${avg ? `・満足度の平均 ★${avg}` : ''}</div>
+    ${stayAvg.trim() ? `<div class="row wrap" style="gap:6px;margin-top:6px">${stayAvg}</div>` : ''}
     <div class="row wrap" style="margin-top:10px">
-      <a class="btn ghost small" href="${esc(map)}" target="_blank" rel="noopener">🗺️ 地図で見る</a>
+      <a class="btn ghost small" href="${esc(map)}" target="_blank" rel="noopener">${ico('pin')} 地図で見る</a>
       ${p.url ? `<a class="btn ghost small" href="${esc(p.url)}" target="_blank" rel="noopener">🔗 サイト</a>` : ''}
     </div>
   </div>
   ${p.tel && !p.info ? `<div class="card"><dl class="kv"><dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd></dl></div>` : ''}
   ${p.info ? `<div class="card">
-    <div class="sec" style="margin-top:0">🏨 宿の基本情報</div>
+    <div class="sec" style="margin-top:0">${ico('hotel')} 宿の基本情報</div>
     <dl class="kv">
       ${p.address ? `<dt>住所</dt><dd>${p.info.postal ? '〒' + esc(p.info.postal) + ' ' : ''}${esc(p.address)}</dd>` : ''}
       ${p.tel ? `<dt>電話</dt><dd><a href="tel:${esc(p.tel)}">${esc(p.tel)}</a></dd>` : ''}
@@ -665,7 +814,7 @@ async function viewPlace(id){
     <div class="row wrap" style="margin-top:6px"><span class="sub grow">${esc(p.info.source)}から ${fmtDate(p.info.fetchedAt)} に取得</span>
     ${p.info.rakutenUrl ? `<a class="btn ghost small" href="${esc(p.info.rakutenUrl)}" target="_blank" rel="noopener">楽天トラベルで見る</a>` : ''}</div>
   </div>` : ''}
-  <div class="card" style="background:#fff8dc">
+  <div class="card banana">
     <div class="sec" style="margin-top:0">わたしの攻略メモ</div>
     <div class="pre">${p.memo ? esc(p.memo) : '<span class="sub">「編集」から書けるよ（例：昼どきは混む、早めに着くとお得）</span>'}</div>
   </div>
@@ -673,16 +822,18 @@ async function viewPlace(id){
   ${visits.map((v, i) => `
     <div class="card">
       <div class="row"><div class="grow"><b>${fmtDT(v.visitedAt)}</b>${v.draft ? ' <span class="badge gray">あとで整理</span>' : ''}
-        <div class="sub">${v.tripId && trips[v.tripId] ? `🧳 <a href="#trip-${esc(v.tripId)}">${esc(trips[v.tripId].title)}</a>` : '旅行なし'}</div></div>
+        <div class="sub">${v.tripId && trips[v.tripId] ? `${ico('bag')} <a href="#trip-${esc(v.tripId)}">${esc(trips[v.tripId].title)}</a>` : '旅行なし'}</div></div>
         <a class="btn ghost small" href="#visit-edit-${esc(v.id)}">編集</a></div>
       <div class="row wrap" style="margin:6px 0">${stars(v.rating)} ${v.again ? `<span class="badge ${v.again==='yes'?'pink':'gray'}">${AGAIN_N[v.again]}</span>` : ''} ${v.price!==''&&v.price!=null ? yen(v.price) : ''}</div>
-      ${v.items ? `<div>🍽️ ${esc(v.items)}</div>` : ''}
+      ${v.items ? `<div>${ico('dish')} ${esc(v.items)}</div>` : ''}
       ${v.memo ? `<div class="pre sub">${esc(v.memo)}</div>` : ''}
-      ${vphotos[i].length ? `<div class="photos" style="margin-top:8px">${vphotos[i].map(ph => `<a class="ph" href="${blobURL(ph.blob)}" target="_blank"><img src="${blobURL(ph.thumb||ph.blob)}" alt=""></a>`).join('')}</div>` : ''}
+      ${phGrid(vphotos[i])}
+      ${dishHTML(v, vsub[i])}
+      ${stayHTML(v.stay, vsub[i])}
     </div>`).join('') || `<div class="empty">まだ訪問の記録がないよ</div>`}
   <a href="#quick-p-${esc(id)}" class="btn mint block" style="display:block;text-align:center;text-decoration:none">＋ ここにまた来た！</a>
   <div class="row" style="margin-top:14px">
-    <a href="#place-edit-${esc(id)}" class="btn ghost grow" style="text-align:center;text-decoration:none">✏️ 編集</a>
+    <a href="#place-edit-${esc(id)}" class="btn ghost grow" style="text-align:center;text-decoration:none">${ico('pencil')} 編集</a>
     <button class="btn danger grow" id="delPlace">削除</button>
   </div>`;
 }
@@ -699,13 +850,13 @@ async function afterPlace(id){
 /* ========== 画面：場所の編集 ========== */
 async function viewPlaceEdit(id){
   const p = await get('places', id);
-  setHeader('✏️ 場所を編集', true);
+  setHeader('場所を編集', true, 'pencil');
   if (!p) return `<div class="empty">見つからなかったよ</div>`;
   return `<form id="pf" class="card">
     <label class="f">名前</label><input type="text" name="name" value="${esc(p.name)}" required>
-    <label class="f">種類</label>${chipsHTML('cat', CATS.map(c => [c[0], c[1]+' '+c[2]]), p.category)}
+    <label class="f">種類</label>${chipsHTML('cat', CATS.map(c => [c[0], ico(c[1]) + c[2]]), p.category)}
     <div class="row"><div class="grow"><label class="f">都道府県</label><select name="pref">${prefOptions(p.pref)}</select></div></div>
-    <button type="button" class="btn ghost small" id="rkBtn" style="margin-top:12px">🏨 楽天トラベルから宿の情報を入れる</button>
+    <button type="button" class="btn ghost small" id="rkBtn" style="margin-top:12px">${ico('hotel')} 楽天トラベルから宿の情報を入れる</button>
     <div id="rkSum">${p.info ? `<p class="sub">${esc(p.info.source)}の情報あり（${fmtDate(p.info.fetchedAt)} 取得）</p>` : ''}</div>
     <label class="f">住所</label><input type="text" name="address" value="${esc(p.address)}">
     <label class="f">電話番号</label><input type="text" inputmode="tel" name="tel" value="${esc(p.tel)}">
@@ -744,21 +895,44 @@ async function viewVisit(mode, arg){
   // mode: 'new' | 'edit'
   const v = mode === 'edit' ? await get('visits', arg) : null;
   if (mode === 'edit' && !v) { setHeader('記録', true); return `<div class="empty">見つからなかったよ</div>`; }
-  setHeader(mode === 'edit' ? '✏️ 訪問を編集' : '📸 サクッと登録', mode === 'edit' || !!arg);
+  setHeader(mode === 'edit' ? '記録を編集' : arg?.startsWith('s:') ? '宿の評価' : 'サクッと登録', mode === 'edit' || !!arg, mode === 'edit' ? 'pencil' : arg?.startsWith('s:') ? 'hotel' : 'camera');
   const trips = (await all('trips')).sort((a,b) => (b.startDate||'').localeCompare(a.startDate||''));
   let tripSel = v ? v.tripId : '';
   if (!v) {
-    if (arg && arg.startsWith('t:')) tripSel = arg.slice(2);
+    if (arg && /^[ts]:/.test(arg)) tripSel = arg.slice(2);
     else tripSel = (await currentTrip())?.id || '';
   }
   return `<form id="vf">
   <div class="card">
-    <label class="f" style="margin-top:0">📍 どこ？</label>
+    <label class="f" style="margin-top:0">${ico('pin')} どこ？</label>
     <div id="placeBox"></div>
     <div id="gpsLine" class="sub" style="margin-top:8px"></div>
   </div>
   <div class="card">
-    <label class="f" style="margin-top:0">📷 写真</label><div id="pp"></div>
+    <label class="f" style="margin-top:0">${ico('photo')} 写真</label><div id="pp"></div>
+  </div>
+  <div class="card">
+    <label class="f" style="margin-top:0">${ico('dish')} 食べたもの・買ったもの</label>
+    <div id="dishes"></div>
+    <button type="button" class="btn ghost small" id="addDish">＋ 追加する</button>
+  </div>
+  <div class="card" id="stayCard" hidden>
+    <div class="sec" style="margin-top:0">${ico('bed')} 宿泊の記録</div>
+    <div class="row"><div class="grow"><label class="f">泊数</label><input type="number" inputmode="numeric" min="0" name="s_nights" value="${esc(v?.stay?.nights ?? 1)}"></div>
+      <div class="grow"><label class="f">人数</label><input type="number" inputmode="numeric" min="1" name="s_people" value="${esc(v?.stay?.people)}"></div></div>
+    <div class="row"><div class="grow"><label class="f">宿泊料金（円）</label><input type="number" inputmode="numeric" min="0" name="s_price" value="${esc(v?.stay?.price)}"></div>
+      <div class="grow"><label class="f">予約サイト</label><input type="text" name="s_site" list="siteList" value="${esc(v?.stay?.site)}"></div></div>
+    <datalist id="siteList">${SITES.map(s => `<option value="${esc(s)}">`).join('')}</datalist>
+    <div class="row"><div class="grow"><label class="f">部屋タイプ</label><input type="text" name="s_room" value="${esc(v?.stay?.room)}" placeholder="例：露天風呂付き和室"></div>
+      <div class="grow"><label class="f">食事プラン</label><input type="text" name="s_plan" value="${esc(v?.stay?.plan)}" placeholder="例：1泊2食"></div></div>
+    <label class="f">評価</label>
+    <div class="kv" style="align-items:center">${STAY_R.map(([k, e, n]) => `<span>${ico(e)} ${n}</span>${starsHTML('r_' + k, v?.stay?.r?.[k])}`).join('')}</div>
+    <label class="f">夕食の内容</label><textarea name="s_dinner" placeholder="例：金目鯛の煮付けが最高">${esc(v?.stay?.dinner)}</textarea>
+    <label class="f">朝食の内容</label><textarea name="s_breakfast" style="min-height:60px">${esc(v?.stay?.breakfast)}</textarea>
+    <label class="f">食事の写真</label><div id="pp_meal"></div>
+    <label class="f">温泉・お風呂の感想</label><textarea name="s_bath" placeholder="例：露天は夜の方がすいてる">${esc(v?.stay?.bath)}</textarea>
+    <label class="f">温泉・お風呂の写真</label><div id="pp_bath"></div>
+    <label class="f">部屋・館内の写真</label><div id="pp_room"></div>
   </div>
   <div class="card">
     <label class="f" style="margin-top:0">また行きたい？</label>${chipsHTML('again', AGAIN, v?.again)}
@@ -767,8 +941,7 @@ async function viewVisit(mode, arg){
     <select name="tripId"><option value="">（旅行なし）</option>${trips.map(t => `<option value="${esc(t.id)}" ${t.id===tripSel?'selected':''}>${esc(t.title || '（無題）')}　${fmtDate(t.startDate)}</option>`).join('')}</select>
     <details ${v ? 'open' : ''}><summary>くわしく書く（あとからでもOK）</summary>
       <label class="f">日時</label><input type="datetime-local" name="visitedAt" value="${esc(v?.visitedAt || nowLocal())}">
-      <label class="f">食べたもの・買ったもの</label><input type="text" name="items" value="${esc(v?.items)}">
-      <label class="f">料金（円）</label><input type="number" inputmode="numeric" min="0" name="price" value="${esc(v?.price)}">
+      <label class="f">料金の合計（円）</label><input type="number" inputmode="numeric" min="0" name="price" value="${esc(v?.price)}">
       <label class="f">感想・メモ</label><textarea name="memo">${esc(v?.memo)}</textarea>
       <label class="row" style="margin-top:10px;gap:8px"><input type="checkbox" name="draft" ${v?.draft ? 'checked' : ''} style="width:22px;height:22px"> あとで整理する印をつける</label>
     </details>
@@ -785,8 +958,48 @@ async function afterVisit(mode, arg){
   let pos = v && v.lat != null && v.lat !== '' ? {lat: v.lat, lng: v.lng} : null;
   let newName = '', newCat = '', fetched = null;
   const visitId = v ? v.id : uid();
+  const stayTrip = arg?.startsWith('s:') ? await get('trips', arg.slice(2)) : null;
+  if (stayTrip) {
+    newName = stayTrip.title || ''; newCat = 'hotel';
+    if (stayTrip.startDate) f.visitedAt.value = stayTrip.startDate + 'T15:00';
+    if (stayTrip.startDate && stayTrip.endDate) f.s_nights.value = Math.max(1, daysBetween(stayTrip.startDate, stayTrip.endDate));
+    if (stayTrip.people) f.s_people.value = stayTrip.people;
+  }
   const pp = photoPicker($('#pp'), v ? await existingFor('visit:' + visitId) : []);
   const box = $('#placeBox');
+
+  /* --- 食べたもの（いくつでも追加できる） --- */
+  const dishRows = [], removedDishes = [];
+  const dishOwner = did => `visit:${visitId}:dish:${did}`;
+  async function addDish(d, isOld){
+    d = d || {id: uid(), name: '', price: '', rating: 0, memo: ''};
+    const el = document.createElement('div');
+    el.className = 'dish';
+    el.innerHTML = `<div class="row"><input type="text" class="d-name grow" placeholder="例：海鮮丼・おまんじゅう" value="${esc(d.name)}">
+      <input type="number" inputmode="numeric" min="0" class="d-price" placeholder="円" value="${esc(d.price)}" style="width:96px">
+      <button type="button" class="btn ghost small d-x" aria-label="この品を消す">×</button></div>
+      <div class="row" style="margin-top:4px">${starsHTML('d', d.rating)}<input type="text" class="d-memo grow" placeholder="ひとこと" value="${esc(d.memo)}"></div>
+      <div class="d-pp" style="margin-top:6px"></div>`;
+    $('#dishes').append(el);
+    bindPickers(el);
+    const row = {id: d.id, el, isOld, pp: photoPicker(el.querySelector('.d-pp'), isOld ? await existingFor(dishOwner(d.id)) : [])};
+    dishRows.push(row);
+    el.querySelector('.d-x').onclick = () => {
+      el.remove(); dishRows.splice(dishRows.indexOf(row), 1);
+      if (isOld) removedDishes.push(d.id);
+    };
+    return el;
+  }
+  const oldDishes = v?.dishes?.length ? v.dishes : (v?.items ? [{id: uid(), name: v.items, price: '', rating: 0, memo: ''}] : []);
+  for (const d of oldDishes) await addDish(d, !!v?.dishes?.length);
+  if (!oldDishes.length) await addDish(null, false);
+  $('#addDish').onclick = async () => (await addDish(null, false)).querySelector('.d-name').focus();
+
+  /* --- 宿泊の記録（温泉宿・ホテルのときだけ出る） --- */
+  const stayPP = {};
+  for (const k of ['meal', 'bath', 'room']) stayPP[k] = photoPicker($('#pp_' + k), v ? await existingFor(`visit:${visitId}:${k}`) : []);
+  const curCat = () => sel ? sel.category : newCat;
+  const updateStay = () => { $('#stayCard').hidden = !isStay(curCat()); };
 
   function nearby(){
     if (!pos) return [];
@@ -794,17 +1007,19 @@ async function afterVisit(mode, arg){
   }
   function drawPlace(){
     if (sel) {
-      box.innerHTML = `<div class="selplace"><span style="font-size:24px">${CAT[sel.category]?.e || '📌'}</span><div class="grow"><b>${esc(sel.name)}</b><div class="sub">登録ずみの場所</div></div><button type="button" class="btn ghost small" id="unsel">変える</button></div>`;
+      box.innerHTML = `<div class="selplace">${CAT[sel.category]?.e.replace('class="ico', 'class="ico big') || ico('star', 'ico big')}<div class="grow"><b>${esc(sel.name)}</b><div class="sub">登録ずみの場所</div></div><button type="button" class="btn ghost small" id="unsel">変える</button></div>`;
       $('#unsel').onclick = () => { sel = null; drawPlace(); };
+      updateStay();
       return;
     }
+    updateStay();
     box.innerHTML = `<input type="text" id="pname" placeholder="お店・施設の名前" value="${esc(newName)}" autocomplete="off">
       <div id="sugg"></div>
-      <button type="button" class="btn ghost small" id="rkBtn" style="margin-top:8px">🏨 楽天トラベルで宿を探す</button>
+      <button type="button" class="btn ghost small" id="rkBtn" style="margin-top:8px">${ico('hotel')} 楽天トラベルで宿を探す</button>
       ${fetched ? hotelSummary(fetched, true) : ''}
-      <label class="f">種類</label>${chipsHTML('cat', CATS.map(c => [c[0], c[1]+' '+c[2]]), newCat)}`;
+      <label class="f">種類</label>${chipsHTML('cat', CATS.map(c => [c[0], ico(c[1]) + c[2]]), newCat)}`;
     bindPickers(box);
-    box.querySelector('[data-chips="cat"]').addEventListener('pick', () => newCat = chipVal(box, 'cat'));
+    box.querySelector('[data-chips="cat"]').addEventListener('pick', () => { newCat = chipVal(box, 'cat'); updateStay(); });
     const inp = $('#pname');
     inp.oninput = () => { newName = inp.value; drawSugg(); };
     $('#rkBtn').onclick = async () => {
@@ -823,20 +1038,20 @@ async function afterVisit(mode, arg){
     const hits = q ? places.filter(p => p.name.toLowerCase().includes(q)).slice(0, 5).map(p => [p, null]) : nearby();
     const s = $('#sugg'); if (!s) return;
     s.className = hits.length ? 'sugg' : '';
-    s.innerHTML = hits.map(([p, d]) => `<button type="button" data-pid="${esc(p.id)}">${CAT[p.category]?.e || '📌'} ${esc(p.name)} <span class="sub">${d != null ? `${Math.round(d)}m先` : esc(p.pref || '')}・前にも登録</span></button>`).join('');
+    s.innerHTML = hits.map(([p, d]) => `<button type="button" data-pid="${esc(p.id)}">${CAT[p.category]?.e || ico('star')} ${esc(p.name)} <span class="sub">${d != null ? `${Math.round(d)}m先` : esc(p.pref || '')}・前にも登録</span></button>`).join('');
     s.onclick = e => { const b = e.target.closest('[data-pid]'); if (b) { sel = places.find(p => p.id === b.dataset.pid); drawPlace(); } };
   }
   function drawGps(msg){
     const g = $('#gpsLine');
-    g.innerHTML = (pos ? `📡 現在地：${(+pos.lat).toFixed(4)}, ${(+pos.lng).toFixed(4)}${pos.acc ? `（誤差 約${Math.round(pos.acc)}m）` : ''} ` : (msg || '位置はなしでも保存できるよ ')) +
-      `<button type="button" class="btn ghost small" id="gpsBtn">${pos ? '取り直す' : '📡 現在地を取る'}</button>` +
+    g.innerHTML = (pos ? `${ico('pin')} 現在地：${(+pos.lat).toFixed(4)}, ${(+pos.lng).toFixed(4)}${pos.acc ? `（誤差 約${Math.round(pos.acc)}m）` : ''} ` : (msg || '位置はなしでも保存できるよ ')) +
+      `<button type="button" class="btn ghost small" id="gpsBtn">${pos ? '取り直す' : '現在地を取る'}</button>` +
       (pos ? ` <button type="button" class="btn ghost small" id="gpsClr">位置なし</button>` : '');
     $('#gpsBtn').onclick = getGps;
     if (pos) $('#gpsClr').onclick = () => { pos = null; drawGps(); drawSugg(); };
   }
   function getGps(){
     if (!navigator.geolocation) return drawGps('この環境では位置が取れないよ ');
-    drawGps('📡 位置を取得中… ');
+    drawGps('位置を取得中… ');
     navigator.geolocation.getCurrentPosition(
       p => { pos = {lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy}; drawGps(); if (!sel) drawSugg(); },
       () => drawGps('位置が取れなかったよ（名前だけで保存できるよ） '),
@@ -847,9 +1062,22 @@ async function afterVisit(mode, arg){
 
   f.onsubmit = async e => {
     e.preventDefault();
-    if (pp.busy) return toast('写真の準備が終わるまで待ってね');
+    if ([pp, ...Object.values(stayPP), ...dishRows.map(r => r.pp)].some(x => x.busy)) return toast('写真の準備が終わるまで待ってね');
     const fd = Object.fromEntries(new FormData(f));
     const stamp = new Date().toISOString();
+    const dishes = [];
+    for (const r of dishRows) {
+      const q = s => r.el.querySelector(s).value.trim();
+      const d = {id: r.id, name: q('.d-name'), price: numOrEmpty(q('.d-price')), rating: starVal(r.el, 'd'), memo: q('.d-memo')};
+      const hasPh = r.pp.pending.length || r.el.querySelectorAll('[data-rmold]').length;
+      if (!d.name && d.price === '' && !d.rating && !d.memo && !hasPh) { if (r.isOld) removedDishes.push(r.id); continue; }
+      dishes.push(d);
+    }
+    const lodging = isStay(curCat());
+    const stay = lodging ? {nights: numOrEmpty(fd.s_nights), people: numOrEmpty(fd.s_people), price: numOrEmpty(fd.s_price),
+      site: fd.s_site.trim(), room: fd.s_room.trim(), plan: fd.s_plan.trim(),
+      r: Object.fromEntries(STAY_R.map(([k]) => [k, starVal(f, 'r_' + k)])),
+      dinner: fd.s_dinner, breakfast: fd.s_breakfast, bath: fd.s_bath} : (v?.stay || null);
     let place = sel;
     if (!place) {
       if (!newName.trim()) { toast('場所の名前を入れてね'); $('#pname')?.focus(); return; }
@@ -864,25 +1092,28 @@ async function afterVisit(mode, arg){
     }
     const rec = {...(v || {createdAt: stamp}), id: visitId, placeId: place.id, tripId: fd.tripId || '',
       visitedAt: fd.visitedAt || nowLocal(), lat: pos ? pos.lat : '', lng: pos ? pos.lng : '',
-      again: chipVal(f, 'again'), rating: starVal(f, 'rating'), items: fd.items || '', price: numOrEmpty(fd.price || ''),
+      again: chipVal(f, 'again'), rating: starVal(f, 'rating'), items: '', dishes, stay, price: numOrEmpty(fd.price || ''),
       memo: fd.memo || '', draft: !!fd.draft, updatedAt: stamp};
     await put('visits', rec);
     await applyPhotoChanges('visit:' + visitId, pp);
+    for (const r of dishRows) if (dishes.some(d => d.id === r.id)) await applyPhotoChanges(dishOwner(r.id), r.pp);
+    for (const id of removedDishes) await deletePhotos(dishOwner(id));
+    if (lodging) for (const k of Object.keys(stayPP)) await applyPhotoChanges(`visit:${visitId}:${k}`, stayPP[k]);
     maybePersist();
-    toast(v ? '保存したよ' : '登録したよ 📸');
-    location.replace('#place-' + place.id);
+    toast(v ? '保存したよ' : '登録したよ！');
+    location.replace(stayTrip ? '#trip-' + stayTrip.id : '#place-' + place.id);
   };
   const dv = $('#delVisit');
   if (dv) dv.onclick = async () => {
     if (!await ask('この訪問の記録と写真を削除する？\n場所そのものは残るよ。', '削除する', true)) return;
-    await deletePhotos('visit:' + visitId); await del('visits', visitId);
+    await deleteVisitPhotos(visitId); await del('visits', visitId);
     toast('削除したよ'); location.replace('#place-' + v.placeId);
   };
 }
 
 /* ========== 画面：バックアップ ========== */
 async function viewBackup(){
-  setHeader('💾 バックアップ');
+  setHeader('バックアップ', false, 'save');
   let persisted = null, est = null;
   try { persisted = await navigator.storage?.persisted?.(); est = await navigator.storage?.estimate?.(); } catch {}
   const lastBk = await getMeta('lastBackup');
@@ -902,17 +1133,17 @@ async function viewBackup(){
   <div class="card">
     <div class="sec" style="margin-top:0">書き出し（バックアップ）</div>
     <p class="sub">旅行・場所・訪問・写真をぜんぶ1つのファイルにして保存するよ。Googleドライブなど、スマホの外にも置いておくと安心。</p>
-    <button class="btn block" id="expBtn">📦 全部書き出す</button>
+    <button class="btn block" id="expBtn">${ico('save')} 全部書き出す</button>
     <div id="expMsg" class="sub" style="margin-top:8px"></div>
   </div>
   <div class="card">
     <div class="sec" style="margin-top:0">読み込み（復元）</div>
     <p class="sub">書き出したファイルから戻すよ。今あるデータは消さずに、同じ記録は上書き、ない記録は追加する方式だよ。</p>
-    <label class="btn ghost block" style="text-align:center">📂 ファイルを選ぶ<input type="file" accept=".json,application/json" hidden id="impIn"></label>
+    <label class="btn ghost block" style="text-align:center">${ico('photo')} ファイルを選ぶ<input type="file" accept=".json,application/json" hidden id="impIn"></label>
     <div id="impMsg" class="sub" style="margin-top:8px"></div>
   </div>
   <div class="card">
-    <div class="sec" style="margin-top:0">🏨 楽天トラベル検索の設定</div>
+    <div class="sec" style="margin-top:0">${ico('hotel')} 楽天トラベル検索の設定</div>
     <p class="sub">楽天ウェブサービスで発行した値を入れてね。このスマホの中だけに保存して、バックアップファイルには入れないよ。</p>
     <form id="rkf">
       <label class="f">アプリID（applicationId）</label><input type="text" name="appId" value="${esc(rk?.appId)}" autocomplete="off" spellcheck="false">
@@ -921,7 +1152,7 @@ async function viewBackup(){
       <div class="row"><button class="btn mint grow">保存する</button><button type="button" class="btn ghost grow" id="rkTest">ためしに検索</button></div>
     </form>
   </div>
-  <p class="sub" style="text-align:center">日本旅行図鑑 v1.1・データ形式 1</p>`;
+  <p class="sub" style="text-align:center">日本旅行図鑑 v2.2・データ形式 1</p>`;
 }
 const blobToDataURL = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); });
 const dataURLToBlob = async d => (await fetch(d)).blob();
@@ -995,6 +1226,7 @@ async function render(){
   else if ((m = h.match(/^place-(.+)$/))) { key = 'places'; html = await viewPlace(m[1]); after = () => afterPlace(m[1]); }
   else if (h === 'quick') { key = 'quick'; html = await viewVisit('new', ''); after = () => afterVisit('new', ''); }
   else if ((m = h.match(/^quick-p-(.+)$/))) { key = 'quick'; html = await viewVisit('new', 'p:' + m[1]); after = () => afterVisit('new', 'p:' + m[1]); }
+  else if ((m = h.match(/^stay-(.+)$/))) { key = 'trips'; html = await viewVisit('new', 's:' + m[1]); after = () => afterVisit('new', 's:' + m[1]); }
   else if ((m = h.match(/^quick-(.+)$/))) { key = 'quick'; html = await viewVisit('new', 't:' + m[1]); after = () => afterVisit('new', 't:' + m[1]); }
   else if ((m = h.match(/^visit-edit-(.+)$/))) { key = 'places'; html = await viewVisit('edit', m[1]); after = () => afterVisit('edit', m[1]); }
   else if (h === 'backup') { key = 'backup'; html = await viewBackup(); after = afterBackup; }
@@ -1012,6 +1244,7 @@ async function render(){
     $('#main').innerHTML = `<div class="card">データベースが開けなかったよ。<br><span class="sub">${esc(err?.message || err)}</span></div>`;
     return;
   }
+  document.querySelectorAll('[data-ico]').forEach(i => i.src = ICO[i.dataset.ico]);
   window.addEventListener('hashchange', () => render().catch(showErr));
   render().catch(showErr);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

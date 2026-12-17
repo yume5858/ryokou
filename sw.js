@@ -1,6 +1,6 @@
 // 日本旅行図鑑 サービスワーカー（オフラインでも起動できるようにする）
-const CACHE = 'ryokou-zukan-v2';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'ryokou-zukan-v7';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'chara.png', 'town.png', 's-girl.png', 's-boy.png', 's-grandpa.png', 's-dog.png', 's-cat.png', 's-bird.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
